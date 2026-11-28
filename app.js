@@ -2039,6 +2039,7 @@
       .sim-actions { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
       .sim-action-button { background:#0f1521; border:1px solid #2a3b57; color:#eaf2ff; border-radius:10px; padding:8px 10px; }
       .sim-action-button.primary { background:#d9ff8d; border-color:#d9ff8d; color:#102021; }
+      .sim-action-button.speed-x2 { background:rgba(217,255,141,.22); border-color:#9ec95b; color:#d9ff8d; }
       .sim-scorebar { position:relative; display:flex; align-items:center; justify-content:flex-end; gap:20px; padding:12px 16px; border-radius:12px; background:#102021; border:1px solid #315c59; }
       .sim-scoreline { position:absolute; left:16px; display:grid; grid-template-columns:92px auto 92px; align-items:center; gap:14px; width:max-content; }
       .sim-scoreline .sim-pill { width:92px; justify-content:center; box-sizing:border-box; }
@@ -2055,6 +2056,8 @@
       .sim-canvas-wrap { position:relative; width:100%; overflow:hidden; border:1px solid #315c59; border-radius:12px; background:#0a1215; }
       .sim-canvas { display:block; width:100%; height:auto; aspect-ratio:2400 / 1792; }
       .sim-canvas-hud { position:absolute; left:12px; top:12px; width:max-content; max-width:calc(100% - 24px); display:flex; align-items:center; gap:12px; padding:8px 12px; border:1px solid #315c59; border-radius:9px; background:#0a1215cc; pointer-events:none; }
+      .sim-canvas-pause-hint { position:absolute; right:12px; top:12px; display:inline-flex; align-items:center; gap:7px; padding:6px 11px; border:1px solid #315c59; border-radius:9px; background:#0a1215a8; color:#c0d4d0; font-size:12px; font-weight:700; opacity:.75; pointer-events:none; backdrop-filter:blur(3px); }
+      .sim-canvas-pause-hint kbd { display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; padding:0 6px; border-radius:5px; background:#132628; border:1px solid #4c7c77; border-bottom:2px solid #d9ff8d; color:#d9ff8d; font-family:inherit; font-size:11px; font-weight:900; }
       .sim-canvas-score { font-size:clamp(20px,3vw,34px); font-weight:900; letter-spacing:.03em; }
       .sim-canvas-info { color:#d9ff8d; font-size:12px; }
       .sim-canvas-feedback { position:absolute; right:14px; bottom:14px; padding:10px 12px; border:1px solid #315c59; border-radius:9px; background:#0a1215cc; color:#dfeaff; font-size:12px; line-height:1.55; pointer-events:none; }
@@ -2243,6 +2246,44 @@
       .ut-control-tip { padding:9px 10px; border-radius:8px; background:#0d1b1d; border:1px dashed #315c59; font-size:11px; color:#cfe1ff; text-align:center; }
       .ut-control-tip strong { display:block; color:#d9ff8d; font-size:12px; margin-bottom:2px; }
       @media (max-width:640px) { .ut-controls-grid, .ut-controls-tips { grid-template-columns:1fr; } }
+      .ut-play-wrap { position:relative; padding-bottom:68px; }
+      .ut-perf-fab { position:fixed; right:32px; bottom:32px; z-index:90; padding:12px 20px; border-radius:999px; background:linear-gradient(135deg, #d9ff8d, #46d39a); color:#102021; border:2px solid #102021; font-size:14px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; box-shadow:0 12px 30px rgba(0,0,0,.55); cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, box-shadow .15s ease; }
+      .ut-perf-fab:hover { transform:translateY(-2px); box-shadow:0 16px 36px rgba(217,255,141,.38); }
+      .ut-perf-header-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin-left:auto; }
+      #ut-perf-search.ut-perf-search { width:175px !important; max-width:175px !important; min-width:0 !important; flex:0 0 175px !important; padding:7px 11px; border-radius:8px; background:#0a1517; border:1px solid #315c59; color:#fff; font-size:12px; box-sizing:border-box; }
+      .ut-perf-header-controls .ut-sort-btn { white-space:nowrap !important; flex:0 0 auto !important; }
+      .ut-perf-tabs { display:grid; grid-template-columns:repeat(2, minmax(140px, 190px)); gap:4px; width:fit-content; margin:0 auto 16px; padding:4px; background:#0c181a; border:1px solid #315c59; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+      .ut-perf-tab { padding:9px 18px; border-radius:999px; background:transparent; border:0; color:#9cbab3; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; transition:all .16s ease; text-align:center; }
+      .ut-perf-tab:hover { color:#fff; }
+      .ut-perf-tab.active { background:#d9ff8d; color:#102021; box-shadow:0 4px 12px rgba(217,255,141,.28); }
+      .ut-perf-search::placeholder { color:#7f9e99; }
+      .ut-perf-cats { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+      .ut-perf-cat { padding:6px 11px; border-radius:999px; background:#122526; border:1px solid #315c59; color:#9cbab3; font-size:11px; font-weight:800; cursor:pointer; }
+      .ut-perf-cat.active { background:rgba(217,255,141,.18); border-color:#d9ff8d; color:#d9ff8d; }
+      .ut-perf-table-wrap { width:100%; overflow-x:auto; border:1px solid #315c59; border-radius:12px; background:#102021; }
+      .ut-perf-table { width:100%; border-collapse:collapse; font-size:12px; min-width:640px; }
+      .ut-perf-table th, .ut-perf-table td { padding:9px 10px; border-bottom:1px solid #1e3b3a; text-align:center; white-space:nowrap; }
+      .ut-perf-table th { background:#0c181a; color:#9cbab3; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; position:sticky; top:0; z-index:2; }
+      .ut-perf-table th.sortable { cursor:pointer; user-select:none; transition:color .15s ease, background .15s ease; }
+      .ut-perf-table th.sortable:hover { color:#fff; background:#14282a; }
+      .ut-perf-table th.active-sort { color:#102021; background:#d9ff8d; }
+      .ut-perf-table td.player-col, .ut-perf-table th.player-col { text-align:left; position:sticky; left:0; background:#102021; z-index:1; border-right:1px solid #244745; }
+      .ut-perf-table th.player-col { background:#0c181a; z-index:3; }
+      .ut-perf-table tbody tr { cursor:pointer; transition:background .12s ease; }
+      .ut-perf-table tbody tr:hover td { background:#162d2f; }
+      .ut-perf-player { display:flex; align-items:center; gap:9px; }
+      .ut-perf-rank { width:20px; font-size:11px; font-weight:900; color:#7f9e99; text-align:center; }
+      .ut-perf-rank.top1 { color:#f4c542; }
+      .ut-perf-rank.top2 { color:#d2dce6; }
+      .ut-perf-rank.top3 { color:#e09a5b; }
+      .ut-perf-thumb { width:26px; height:38px; object-fit:cover; border-radius:4px; border:1px solid #37605c; flex-shrink:0; }
+      .ut-perf-name { font-weight:800; color:#fff; }
+      .ut-perf-sub { font-size:10px; color:#9cbab3; }
+      .ut-attr-pill { display:inline-block; min-width:30px; padding:3px 6px; border-radius:6px; font-weight:900; font-size:11px; }
+      .ut-attr-pill.elite { background:rgba(46,255,123,.18); color:#2eff7b; border:1px solid rgba(46,255,123,.4); }
+      .ut-attr-pill.high { background:rgba(217,255,141,.16); color:#d9ff8d; border:1px solid rgba(217,255,141,.35); }
+      .ut-attr-pill.mid { background:rgba(255,180,84,.16); color:#ffb454; border:1px solid rgba(255,180,84,.35); }
+      .ut-attr-pill.low { background:rgba(255,123,114,.14); color:#ff8b7b; border:1px solid rgba(255,123,114,.3); }
     `;
 
     if (!document.getElementById('sim-style-root')) {
@@ -2287,13 +2328,20 @@
       lineupDirty: false,     // <-- Indica si hay cambios sin guardar
       clubFilterTier: 'all',     // <-- 'all' | 'bronze' | 'silver' | 'gold' | 'special'
       clubSortBy: 'overallDesc', // <-- 'overallDesc' | 'overallAsc' | 'alpha'
+      perfTab: 'stats',          // 'stats' | 'attributes'
+      perfDefaultSort: 'overallDesc', // 'overallDesc' | 'alpha'
+      perfStatSort: null,        // clave de estadística activa o null (orden por defecto)
+      perfAttrCat: 'all',        // 'all' | 'finalizacion' | 'tiro' | 'pase' | 'defensa' | 'rebote' | 'fisico'
+      perfAttrSort: null,        // clave de atributo activa o null (orden por defecto)
+      perfSearch: '',            // buscador de jugadores en Rendimiento
       canvas: null,
       pendingCanvasCountdown: false,
       // --- CONTROL DEL RELOJ DE POSESIÓN ---
       shotClock: 24,            // Segundos restantes en el Canvas
       shotClockLimit: 24,       // Límite de inicio (24 o 14)
       pbpActionsCount: 0,       // Contador de acciones de la CPU en PBP
-      pbpActionsLimit: 8        // Máximo de acciones permitidas (8 inicial, 5 en rebote ofensivo)
+      pbpActionsLimit: 8,        // Máximo de acciones permitidas (8 inicial, 5 en rebote ofensivo)
+      pbpSpeed: 1                // Velocidad del Play-by-Play (1, 2 o 4)
     };
 
     const clubState = {
@@ -3504,114 +3552,6 @@
       document.body.appendChild(modal);
     }
 
-    function openControlsModal() {
-      if (document.getElementById('ut-controls-modal')) return;
-
-      const isMeter = simulationState.settings?.shotMode === 'meter';
-      const modal = document.createElement('div');
-      modal.id = 'ut-controls-modal';
-      modal.className = 'ut-controls-backdrop';
-      modal.innerHTML = `
-        <div class="ut-controls-modal" role="dialog" aria-modal="true" aria-label="Controles del partido">
-          <div class="ut-controls-header">
-            <div>
-              <h3>Controles en pista</h3>
-              <p>Modo de tiro activo: <strong style="color:#d9ff8d">${isMeter ? 'Barra de tiro (Timing)' : 'Clásico (Porcentaje)'}</strong></p>
-            </div>
-            <button type="button" class="ut-close" id="ut-controls-close" aria-label="Cerrar">×</button>
-          </div>
-
-          <div class="ut-controls-grid">
-            <!-- MOVIMIENTO -->
-            <div class="ut-control-card">
-              <div class="ut-control-card-title">Movimiento</div>
-              <div class="ut-controls-move-wrap">
-                <div class="ut-kbd-wasd">
-                  <span class="empty"></span><kbd class="ut-kbd">W</kbd><span class="empty"></span>
-                  <kbd class="ut-kbd">A</kbd><kbd class="ut-kbd">S</kbd><kbd class="ut-kbd">D</kbd>
-                </div>
-                <span style="color:#6c8a86; font-weight:800; font-size:12px;">O</span>
-                <div class="ut-kbd-wasd">
-                  <span class="empty"></span><kbd class="ut-kbd">↑</kbd><span class="empty"></span>
-                  <kbd class="ut-kbd">←</kbd><kbd class="ut-kbd">↓</kbd><kbd class="ut-kbd">→</kbd>
-                </div>
-              </div>
-              <div class="ut-control-desc" style="text-align:center;">
-                <span>Desplaza al jugador con balón o pelea el rebote tras el tiro.</span>
-              </div>
-            </div>
-
-            <!-- ACCIONES EN ATAQUE -->
-            <div class="ut-control-card">
-              <div class="ut-control-card-title">Acciones ofensivas</div>
-              <div class="ut-control-row">
-                <div class="ut-control-desc">
-                  <strong>Lanzar a canasta</strong>
-                  <span>${isMeter ? 'Mantén pulsado y suelta en la zona verde.' : 'Pulsa para tirar según tu posición y defensa.'}</span>
-                </div>
-                <kbd class="ut-kbd">F</kbd>
-              </div>
-              <div class="ut-control-row">
-                <div class="ut-control-desc">
-                  <strong>Pasar el balón</strong>
-                  <span>Apunta con el movimiento hacia tu compañero.</span>
-                </div>
-                <kbd class="ut-kbd">ESPACIO</kbd>
-              </div>
-              <div class="ut-control-row">
-                <div class="ut-control-desc">
-                  <strong>Pedir bloqueo (Pick & Roll)</strong>
-                  <span>El compañero más cercano sube a bloquear y corta al aro.</span>
-                </div>
-                <kbd class="ut-kbd">R</kbd>
-              </div>
-            </div>
-
-            <!-- SISTEMA -->
-            <div class="ut-control-card full">
-              <div class="ut-control-card-title">Partido y menú</div>
-              <div class="ut-control-row">
-                <div class="ut-control-desc">
-                  <strong>Pausar / Reanudar partido</strong>
-                  <span>Detiene el reloj, muestra el Box Score en vivo y permite salir al menú.</span>
-                </div>
-                <kbd class="ut-kbd">Q</kbd>
-              </div>
-            </div>
-          </div>
-
-          <div class="ut-controls-tips">
-            <div class="ut-control-tip">
-              <strong>⏱ 24s / 14s</strong>
-              Reloj de posesión (14s tras rebote ofensivo).
-            </div>
-            <div class="ut-control-tip">
-              <strong>3 segundos</strong>
-              No te quedes plantado en la pintura con balón.
-            </div>
-            <div class="ut-control-tip">
-              <strong>2 contra 1</strong>
-              Si dominas en la zona, la CPU doblará y dejará a uno libre.
-            </div>
-          </div>
-        </div>
-      `;
-
-      const close = () => {
-        document.removeEventListener('keydown', onEsc);
-        modal.remove();
-      };
-      const onEsc = event => {
-        if (event.key === 'Escape') close();
-      };
-
-      modal.addEventListener('click', event => {
-        if (event.target === modal || event.target.closest('#ut-controls-close')) close();
-      });
-      document.addEventListener('keydown', onEsc);
-      document.body.appendChild(modal);
-    }
-
     function canvasPauseMarkup() {
       const buildRows = team => (simulationState.teams[team] || []).map(player => {
         const stats = getBoxScoreEntry(team, player) || {};
@@ -3735,6 +3675,7 @@
               </div>
               <div class="sim-status">
                 <span class="sim-pill">Defensa · posesión CPU</span>
+                <button type="button" class="sim-action-button ${(simulationState.pbpSpeed || 1) === 4 ? 'primary' : ((simulationState.pbpSpeed || 1) === 2 ? 'speed-x2' : '')}" id="sim-pbp-speed" title="Cambiar velocidad del Play-by-Play">x${simulationState.pbpSpeed || 1}</button>
                 <button type="button" class="sim-action-button" id="sim-exit-defense">Salir del partido</button>
               </div>
             </div>
@@ -3763,6 +3704,16 @@
       root.querySelector('#sim-exit-defense')?.addEventListener('click', () => {
         handleAbandonMatch();
       });
+      root.querySelector('#sim-pbp-speed')?.addEventListener('click', event => {
+        const speeds = [1, 2, 4];
+        const current = simulationState.pbpSpeed || 1;
+        const next = speeds[(speeds.indexOf(current) + 1) % speeds.length];
+        simulationState.pbpSpeed = next;
+        const btn = event.currentTarget;
+        btn.textContent = `x${next}`;
+        btn.classList.toggle('speed-x2', next === 2);
+        btn.classList.toggle('primary', next === 4);
+      });
     }
     
     function isInsidePaint(point) {
@@ -3788,6 +3739,7 @@
                   Zona <span id="sim-zoneclock-val">3.0</span>s
                 </div>
               </div>
+              <div class="sim-canvas-pause-hint"><kbd>Q</kbd> Pausa </div>
               <div class="sim-canvas-feedback" id="sim-canvas-feedback"></div>
             </div>
           </div>
@@ -5125,7 +5077,7 @@
         } else {
           resolveShot('B', action.from, action.shotType);
         }
-      }, SIMULATION_CPU_DELAY_MS);
+      }, Math.round(SIMULATION_CPU_DELAY_MS / (simulationState.pbpSpeed || 1)));
     }
 
     function chooseCpuAction() {
@@ -5219,7 +5171,7 @@
         if (simulationState.phase === 'live' && !simulationState.matchOver) {
           callback();
         }
-      }, SIMULATION_FOLLOWUP_DELAY_MS);
+      }, Math.round(SIMULATION_FOLLOWUP_DELAY_MS / (simulationState.pbpSpeed || 1)));
     }
 
     function updateBoxScore(team, playerName, statKey, value = 1) {
@@ -6517,6 +6469,178 @@
       `;
     }
 
+    function renderUltimatePerformanceContent(owned) {
+      const tab = simulationState.perfTab || 'stats';
+      const defaultSort = simulationState.perfDefaultSort || 'overallDesc';
+      const search = norm(simulationState.perfSearch || '');
+
+      const filtered = owned.filter(card => {
+        if (!search) return true;
+        return norm(cleanPlayerName(card.name)).includes(search) || norm(card.name).includes(search);
+      });
+
+      const parseStatNum = val => {
+        const n = parseFloat(String(val ?? '').replace('%', ''));
+        return Number.isFinite(n) ? n : -999;
+      };
+
+      const applyDefaultSort = (a, b) => {
+        const nameA = cleanPlayerName(a.name);
+        const nameB = cleanPlayerName(b.name);
+        if (defaultSort === 'alpha') return nameA.localeCompare(nameB) || (b.overall - a.overall);
+        return (b.overall - a.overall) || nameA.localeCompare(nameB);
+      };
+
+      const attrPill = val => {
+        const cls = val >= 85 ? 'elite' : val >= 75 ? 'high' : val >= 65 ? 'mid' : 'low';
+        return `<span class="ut-attr-pill ${cls}">${val}</span>`;
+      };
+
+      const renderPlayerCell = (card, idx) => {
+        const pos = obtenerPerfil(card.name).posicion || '-';
+        const rankCls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+        return `
+          <td class="player-col">
+            <div class="ut-perf-player">
+              <span class="ut-perf-rank ${rankCls}">${idx + 1}</span>
+              <img class="ut-perf-thumb" src="${cardImage(card)}" alt="${escapeHtml(card.name)}">
+              <div>
+                <div class="ut-perf-name">${escapeHtml(cleanPlayerName(card.name))}${card.isSpecial ? ' ✨' : ''}</div>
+                <div class="ut-perf-sub">${escapeHtml(pos)} · ${card.overall} OVR</div>
+              </div>
+            </div>
+          </td>
+        `;
+      };
+
+      let bodyHtml = '';
+
+      if (tab === 'stats') {
+        const statCols = [
+          { key: 'games', label: 'PJ' },
+          { key: 'pointsPerGame', label: 'PTS' },
+          { key: 'reboundsPerGame', label: 'REB' },
+          { key: 'assistsPerGame', label: 'AST' },
+          { key: 'stealsPerGame', label: 'ROB' },
+          { key: 'blocksPerGame', label: 'TAP' },
+          { key: 'turnoversPerGame', label: 'PER' },
+          { key: 'fieldGoalPercentage', label: 'TC%' },
+          { key: 'threePointPercentage', label: '3P%' },
+          { key: 'ratingPerGame', label: 'VAL' },
+          { key: 'mvps', label: 'MVP' }
+        ];
+        const activeSort = simulationState.perfStatSort;
+
+        const sorted = [...filtered].sort((a, b) => {
+          if (activeSort) {
+            const valA = parseStatNum(clubState.playerStats[a.id]?.[activeSort]);
+            const valB = parseStatNum(clubState.playerStats[b.id]?.[activeSort]);
+            if (valB !== valA) return valB - valA;
+          }
+          return applyDefaultSort(a, b);
+        });
+
+        const headers = statCols.map(col => `
+          <th class="sortable ${activeSort === col.key ? 'active-sort' : ''}" data-perf-stat-sort="${col.key}" title="Ordenar por ${col.label}">
+            ${col.label}${activeSort === col.key ? ' ↓' : ''}
+          </th>
+        `).join('');
+
+        const rows = sorted.length ? sorted.map((card, idx) => {
+          const st = clubState.playerStats[card.id] || {};
+          const cells = statCols.map(col => {
+            const raw = st[col.key];
+            const display = raw !== undefined && raw !== null && raw !== '' ? raw : '-';
+            const isHighlighted = activeSort === col.key && display !== '-';
+            return `<td style="${isHighlighted ? 'color:#d9ff8d;font-weight:900;' : ''}">${display}</td>`;
+          }).join('');
+          return `<tr data-ut-card="${card.id}">${renderPlayerCell(card, idx)}${cells}</tr>`;
+        }).join('') : `<tr><td colspan="${statCols.length + 1}" style="padding:24px;color:#9cbab3;">No hay jugadores que coincidan con la búsqueda.</td></tr>`;
+
+        bodyHtml = `
+          <div class="ut-perf-table-wrap">
+            <table class="ut-perf-table">
+              <thead><tr><th class="player-col">Jugador</th>${headers}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const categories = [
+          { id: 'all', label: 'Todos', attrs: [
+            ['tiro_cercano', 'TCer'], ['bandeja_en_carrera', 'Band'],
+            ['tiro_media_distancia', 'Med'], ['triple', '3P'],
+            ['precision_pase', 'Pase'], ['manejo_balon', 'Man'],
+            ['defensa_interior', 'D.Int'], ['defensa_exterior', 'D.Ext'], ['robo', 'Rob'], ['tapon', 'Tap'],
+            ['rebote_ofensivo', 'R.Of'], ['rebote_defensivo', 'R.Def'],
+            ['velocidad', 'Vel'], ['agilidad', 'Agi'], ['fuerza', 'Fue']
+          ]},
+          { id: 'finalizacion', label: 'Finalización', attrs: [['tiro_cercano', 'Tiro Cercano'], ['bandeja_en_carrera', 'Bandeja']] },
+          { id: 'tiro', label: 'Tiro', attrs: [['tiro_media_distancia', 'Media Dist.'], ['triple', 'Triple']] },
+          { id: 'pase', label: 'Pase', attrs: [['precision_pase', 'Prec. Pase'], ['manejo_balon', 'Manejo']] },
+          { id: 'defensa', label: 'Defensa', attrs: [['defensa_interior', 'Def. Interior'], ['defensa_exterior', 'Def. Exterior'], ['robo', 'Robo'], ['tapon', 'Tapón']] },
+          { id: 'rebote', label: 'Rebote', attrs: [['rebote_ofensivo', 'Reb. Ofensivo'], ['rebote_defensivo', 'Reb. Defensivo']] },
+          { id: 'fisico', label: 'Físico', attrs: [['velocidad', 'Velocidad'], ['agilidad', 'Agilidad'], ['fuerza', 'Fuerza']] }
+        ];
+
+        const activeCat = categories.find(c => c.id === simulationState.perfAttrCat) || categories[0];
+        const activeSort = simulationState.perfAttrSort;
+
+        const sorted = [...filtered].sort((a, b) => {
+          if (activeSort) {
+            const valA = getSimulationStats(a.name)[activeSort] || 0;
+            const valB = getSimulationStats(b.name)[activeSort] || 0;
+            if (valB !== valA) return valB - valA;
+          }
+          return applyDefaultSort(a, b);
+        });
+
+        const catButtons = categories.map(cat => `
+          <button type="button" class="ut-perf-cat ${activeCat.id === cat.id ? 'active' : ''}" data-perf-cat="${cat.id}">${cat.label}</button>
+        `).join('');
+
+        const headers = activeCat.attrs.map(([key, label]) => `
+          <th class="sortable ${activeSort === key ? 'active-sort' : ''}" data-perf-attr-sort="${key}" title="Ordenar por ${label}">
+            ${label}${activeSort === key ? ' ↓' : ''}
+          </th>
+        `).join('');
+
+        const rows = sorted.length ? sorted.map((card, idx) => {
+          const st = getSimulationStats(card.name);
+          const cells = activeCat.attrs.map(([key]) => `<td>${attrPill(st[key] || 60)}</td>`).join('');
+          return `<tr data-ut-card="${card.id}">${renderPlayerCell(card, idx)}${cells}</tr>`;
+        }).join('') : `<tr><td colspan="${activeCat.attrs.length + 1}" style="padding:24px;color:#9cbab3;">No hay jugadores que coincidan con la búsqueda.</td></tr>`;
+
+        bodyHtml = `
+          <div class="ut-perf-cats">${catButtons}</div>
+          <div class="ut-perf-table-wrap">
+            <table class="ut-perf-table">
+              <thead><tr><th class="player-col">Jugador</th>${headers}</tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="ut-title-row" style="flex-wrap:wrap; align-items:center;">
+          <h2>Rendimiento del club</h2>
+          <div class="ut-perf-header-controls">
+            <input type="search" id="ut-perf-search" class="ut-perf-search" placeholder="Buscar jugador..." value="${escapeHtml(simulationState.perfSearch || '')}">
+            <button type="button" class="ut-sort-btn ${defaultSort === 'overallDesc' ? 'active' : ''}" data-perf-default-sort="overallDesc" title="Orden base por media">Media ↓</button>
+            <button type="button" class="ut-sort-btn ${defaultSort === 'alpha' ? 'active' : ''}" data-perf-default-sort="alpha" title="Orden base alfabético">A-Z</button>
+          </div>
+        </div>
+
+        <div class="ut-perf-tabs" role="tablist">
+          <button type="button" class="ut-perf-tab ${tab === 'stats' ? 'active' : ''}" data-perf-tab="stats">Estadísticas</button>
+          <button type="button" class="ut-perf-tab ${tab === 'attributes' ? 'active' : ''}" data-perf-tab="attributes">Atributos</button>
+        </div>
+
+        ${bodyHtml}
+      `;
+    }
+
     function renderUltimateClub(root) {
       loadSavedLineups(false);
       const owned = clubState.catalog.filter(card => clubState.ownedIds.has(card.id));
@@ -6657,6 +6781,10 @@
             ${slotsHtml}
           </div>
         `;
+
+      } else if (simulationState.clubView === 'performance') {
+        content = renderUltimatePerformanceContent(owned);
+
       } else {
         const filterTier = simulationState.clubFilterTier || 'all';
         const sortBy = simulationState.clubSortBy || 'alpha';
@@ -6827,6 +6955,56 @@
         simulationState.clubSortBy = 'alpha';
         renderSimulationScreen();
       });
+      root.querySelector('#ut-back-play')?.addEventListener('click', () => {
+        simulationState.clubView = 'play';
+        renderSimulationScreen();
+      });
+      root.querySelectorAll('[data-perf-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simulationState.perfTab = btn.dataset.perfTab;
+          renderSimulationScreen();
+        });
+      });
+      root.querySelectorAll('[data-perf-default-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simulationState.perfDefaultSort = btn.dataset.perfDefaultSort;
+          simulationState.perfStatSort = null;
+          simulationState.perfAttrSort = null;
+          renderSimulationScreen();
+        });
+      });
+      root.querySelectorAll('[data-perf-stat-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.perfStatSort;
+          simulationState.perfStatSort = simulationState.perfStatSort === key ? null : key;
+          renderSimulationScreen();
+        });
+      });
+      root.querySelectorAll('[data-perf-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simulationState.perfAttrCat = btn.dataset.perfCat;
+          simulationState.perfAttrSort = null;
+          renderSimulationScreen();
+        });
+      });
+      root.querySelectorAll('[data-perf-attr-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.perfAttrSort;
+          simulationState.perfAttrSort = simulationState.perfAttrSort === key ? null : key;
+          renderSimulationScreen();
+        });
+      });
+      const perfSearchInput = root.querySelector('#ut-perf-search');
+      perfSearchInput?.addEventListener('input', event => {
+        simulationState.perfSearch = event.target.value;
+        const caret = event.target.selectionStart;
+        renderSimulationScreen();
+        const nextInput = document.getElementById('ut-perf-search');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(caret, caret);
+        }
+      });
     }
 
     function refreshOpponentPreview() {
@@ -6860,10 +7038,14 @@
       if (!simulationState.previewTeamB.length) refreshOpponentPreview();
       const previewTeamB = simulationState.previewTeamB.map(name => cardById(norm(name)) || { name }).map(card => `<article class="ut-play-card"><img src="${cardImage(card)}" alt="CPU ${escapeHtml(card.name)}"><div class="ut-play-meta">${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>`).join('');
       const previewTeamA = simulationState.selectedTeamA.map((cardId, slotIndex) => { const card = cardById(cardId); return card ? `<article class="ut-play-card selected" data-ut-swap-slot="${slotIndex}"><img src="${cardImage(card)}" alt="${escapeHtml(cleanPlayerName(card.name))}"><div class="ut-play-meta">Cambiar por · ${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>` : ''; }).join('');
-      root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}<div class="ut-title-row"><div><h2>Jugar</h2><p>Selecciona ${playersPerTeam} titulares. Pulsa una carta para cambiarla por otra de tu club.</p></div></div><div class="sim-config"><label for="sim-format-select">Formato<select id="sim-format-select">${SIMULATION_FORMAT_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.format === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-win-select">Victoria<select id="sim-win-select">${SIMULATION_WIN_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.winScore === option.score ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-shotmode-select">Mecánica de tiro<select id="sim-shotmode-select">${SIMULATION_SHOT_MODE_OPTIONS.map(option => `<option value="${option.value}" ${(simulationState.settings.shotMode || 'classic') === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></div><div class="ut-match-preview"><div><div class="ut-side-label">TU EQUIPO · ${simulationState.selectedTeamA.length}/${playersPerTeam}</div><div class="ut-match-team">${previewTeamA || '<div class="ut-empty">Sin cartas</div>'}</div></div><span class="ut-vs">VS</span><div><div class="ut-side-label">RIVAL <button type="button" class="ut-dice" id="ut-reroll" aria-label="Cambiar rival" title="Cambiar rival">⚄</button></div><div class="ut-match-team">${previewTeamB}</div></div></div><div class="ut-actions sim-actions"><button type="button" class="ut-primary sim-action-button" id="sim-start-btn" ${enoughCards ? '' : 'disabled'}>Iniciar partido</button><button type="button" class="sim-action-button" data-ut-view="market">Ir al mercado</button></div>${enoughCards ? '' : `<div class="ut-error">Selecciona suficientes cartas para el formato ${format?.label || ''}, o consigue más en el Mercado.</div>`}</div>`;
+      root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}<div class="ut-title-row"><div><h2>Jugar</h2><p>Selecciona ${playersPerTeam} titulares. Pulsa una carta para cambiarla por otra de tu club.</p></div></div><div class="sim-config"><label for="sim-format-select">Formato<select id="sim-format-select">${SIMULATION_FORMAT_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.format === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-win-select">Victoria<select id="sim-win-select">${SIMULATION_WIN_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.winScore === option.score ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-shotmode-select">Mecánica de tiro<select id="sim-shotmode-select">${SIMULATION_SHOT_MODE_OPTIONS.map(option => `<option value="${option.value}" ${(simulationState.settings.shotMode || 'classic') === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></div><div class="ut-match-preview"><div><div class="ut-side-label">TU EQUIPO · ${simulationState.selectedTeamA.length}/${playersPerTeam}</div><div class="ut-match-team">${previewTeamA || '<div class="ut-empty">Sin cartas</div>'}</div></div><span class="ut-vs">VS</span><div><div class="ut-side-label">RIVAL <button type="button" class="ut-dice" id="ut-reroll" aria-label="Cambiar rival" title="Cambiar rival">⚄</button></div><div class="ut-match-team">${previewTeamB}</div></div></div><div class="ut-actions sim-actions"><button type="button" class="ut-primary sim-action-button" id="sim-start-btn" ${enoughCards ? '' : 'disabled'}>Iniciar partido</button><button type="button" class="sim-action-button" data-ut-view="market">Ir al mercado</button></div>${enoughCards ? '' : `<div class="ut-error">Selecciona suficientes cartas para el formato ${format?.label || ''}, o consigue más en el Mercado.</div>`}<button type="button" class="ut-perf-fab" id="ut-open-perf">📊 Rendimiento</button></div>`;
       bindUltimateCommon(root);
       root.querySelectorAll('[data-ut-swap-slot]').forEach(card => card.addEventListener('click', () => openLineupSwap(Number(card.dataset.utSwapSlot))));
       root.querySelector('#sim-start-btn')?.addEventListener('click', startSimulationRoster);
+      root.querySelector('#ut-open-perf')?.addEventListener('click', () => {
+        simulationState.clubView = 'performance';
+        renderSimulationScreen();
+      });
       root.querySelector('#ut-reroll')?.addEventListener('click', () => { refreshOpponentPreview(); renderSimulationScreen(); });
       root.querySelector('#sim-format-select')?.addEventListener('change', event => { simulationState.settings.format = event.target.value; simulationState.previewTeamB = []; renderSimulationScreen(); });
       root.querySelector('#sim-win-select')?.addEventListener('change', event => { simulationState.settings.winScore = Number(event.target.value); renderSimulationScreen(); });
