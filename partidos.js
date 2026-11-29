@@ -846,7 +846,33 @@
     formato:"3vs3", resultado:false, puntos_totales:10, puntos_rivales:13, minutos:15,
     puntos:2, asistencias:4, rebotes:3, tapones:0, triples_intentados:0, triples_anotados:0,
     jugadores_equipo:["Eric","Aleix","Diaz"], jugadores_rivales:["Ert","Cavi","Arnau"]
+  },
+  {
+    formato:"3vs3", resultado:true, puntos_totales:21, puntos_rivales:9, minutos:25,
+    puntos:13, asistencias:3, rebotes:4, tapones:0, triples_intentados:1, triples_anotados:1,
+    jugadores_equipo:["Eric","Arnau","Ert"], jugadores_rivales:["Llongueras","Cavi","Aleix"]
+  },
+  {
+    formato:"3vs3", resultado:true, puntos_totales:11, puntos_rivales:4, minutos:15,
+    puntos:9, asistencias:1, rebotes:3, tapones:1, triples_intentados:3, triples_anotados:3,
+    jugadores_equipo:["Eric","Arnau","Aleix"], jugadores_rivales:["Llongueras","Cavi","Ert"]
+  },
+  {
+    formato:"3vs3", resultado:true, puntos_totales:22, puntos_rivales:17, minutos:25,
+    puntos:6, asistencias:5, rebotes:5, tapones:1, triples_intentados:1, triples_anotados:0,
+    jugadores_equipo:["Eric","Cavi","Ert"], jugadores_rivales:["Llongueras","Arnau","Aleix"]
+  },
+  {
+    formato:"3vs3", resultado:true, puntos_totales:21, puntos_rivales:15, minutos:25,
+    puntos:14, asistencias:1, rebotes:6, tapones:0, triples_intentados:1, triples_anotados:0,
+    jugadores_equipo:["Eric","Arnau","Llongueras"], jugadores_rivales:["Aleix","Cavi","Ert"]
+  },
+  {
+    formato:"3vs3", resultado:true, puntos_totales:21, puntos_rivales:4, minutos:20,
+    puntos:6, asistencias:2, rebotes:5, tapones:1, triples_intentados:0, triples_anotados:0,
+    jugadores_equipo:["Eric","Cavi","Ert"], jugadores_rivales:["Aleix","Arnau","Llongueras"]
   }
+
 ];
 
 // Estadisticas individuales de Diaz. Cada registro corresponde al partido comun indicado.
