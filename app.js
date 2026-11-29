@@ -925,8 +925,8 @@
       },
       Jamo: {
         finalizacion: [['Tiro Cercano', 68], ['Bandeja en Carrera', 69]],
-        tiro: [['Tiro de Media Distancia', 64], ['Triple', 78]],
-        pase: [['Precisión de Pase', 76], ['Manejo de Balón', 59]],
+        tiro: [['Tiro de Media Distancia', 65], ['Triple', 78]],
+        pase: [['Precisión de Pase', 76], ['Manejo de Balón', 61]],
         defensa: [['Defensa Interior', 81], ['Defensa Exterior', 71], ['Robo', 72], ['Tapón', 82]],
         rebote: [['Rebote Ofensivo', 67], ['Rebote Defensivo', 75]],
         fisico: [['Velocidad', 67], ['Agilidad', 67], ['Fuerza', 63]]
@@ -973,8 +973,8 @@
       },
       Llongueras: {
         finalizacion: [['Tiro Cercano', 76], ['Bandeja en Carrera', 72]],
-        tiro: [['Tiro de Media Distancia', 65], ['Triple', 76]],
-        pase: [['Precisión de Pase', 80], ['Manejo de Balón', 64]],
+        tiro: [['Tiro de Media Distancia', 65], ['Triple', 74]],
+        pase: [['Precisión de Pase', 77], ['Manejo de Balón', 63]],
         defensa: [['Defensa Interior', 65], ['Defensa Exterior', 69], ['Robo', 68], ['Tapón', 53]],
         rebote: [['Rebote Ofensivo', 78], ['Rebote Defensivo', 67]],
         fisico: [['Velocidad', 81], ['Agilidad', 73], ['Fuerza', 75]]
@@ -1077,10 +1077,10 @@
       }, 
       Llongueras_Flashback: {
         finalizacion: [['Tiro Cercano', 89], ['Bandeja en Carrera', 88]],
-        tiro: [['Tiro de Media Distancia', 82], ['Triple', 85]],
+        tiro: [['Tiro de Media Distancia', 80], ['Triple', 82]],
         pase: [['Precisión de Pase', 85], ['Manejo de Balón', 88]],
-        defensa: [['Defensa Interior', 74], ['Defensa Exterior', 85], ['Robo', 86], ['Tapón', 72]],
-        rebote: [['Rebote Ofensivo', 80], ['Rebote Defensivo', 84]],
+        defensa: [['Defensa Interior', 71], ['Defensa Exterior', 85], ['Robo', 86], ['Tapón', 72]],
+        rebote: [['Rebote Ofensivo', 82], ['Rebote Defensivo', 84]],
         fisico: [['Velocidad', 89], ['Agilidad', 82], ['Fuerza', 89]]
       }, 
       Raset_Flashback: {
@@ -1908,14 +1908,14 @@
       { id: 'jamo_motm', name: 'Jamo_MOTM', displayName: 'Jamo', overall: 84, price: 20000, image_path: 'cards/Jamo_MOTM_Card.png', isSpecial: true, event: 'totw' },
       { id: 'diaz_if', name: 'Diaz_IF', displayName: 'Diaz', overall: 79, price: 10000, image_path: 'cards/Diaz_IF_Card.png', isSpecial: true, event: 'totw' },
       { id: 'eric_record_breaker', name: 'Eric_Record_Breaker', displayName: 'Eric', overall: 87, price: 50000, image_path: 'cards/Eric_Record_Breaker_Card.png', isSpecial: true, event: 'record_breaker' },
-      { id: 'llongueras_flashback', name: 'Llongueras_Flashback', displayName: 'Llongueras', overall: 85, price: 25000, image_path: 'cards/Llongueras_Flashback_Card.png', isSpecial: true, event: 'flashback' },
+      { id: 'llongueras_flashback', name: 'Llongueras_Flashback', displayName: 'Llongueras', overall: 84, price: 25000, image_path: 'cards/Llongueras_Flashback_Card.png', isSpecial: true, event: 'flashback' },
       { id: 'raset_flashback', name: 'Raset_Flashback', displayName: 'Raset', overall: 83, price: 25000, image_path: 'cards/Raset_Flashback_Card.png', isSpecial: true, event: 'flashback' }
     ];
 
     const ULTIMATE_BASE_CATALOG = SIMULATION_POOL.map(name => ({
       id: name.toLowerCase(),
       name,
-      overall: { Aleix: 74, Arnau: 78, Cavi: 70, Diaz: 76, Eric: 79, Ert: 74, Grinyo: 64, Jamo: 70, Llongueras: 71, Blasi: 67, Batalla: 63, Raset: 68, Pep: 64, Ot: 68, Gomez: 72, Moya: 63, Andreu: 65 }[name],
+      overall: { Aleix: 74, Arnau: 78, Cavi: 70, Diaz: 76, Eric: 79, Ert: 74, Grinyo: 64, Jamo: 71, Llongueras: 70, Blasi: 67, Batalla: 63, Raset: 68, Pep: 64, Ot: 68, Gomez: 72, Moya: 63, Andreu: 65 }[name],
       image_path: `cards/${name}_Card.png`,
       isSpecial: false
     })).map(card => ({ ...card, price: card.overall * ULTIMATE_PRICE_PER_OVERALL }));
@@ -1955,8 +1955,8 @@
       Eric: { tiro_cercano: 87, bandeja_en_carrera: 75, tiro_media_distancia: 77, triple: 76, precision_pase: 89, manejo_balon: 83, defensa_interior: 80, defensa_exterior: 68, robo: 72, tapon: 85, rebote_ofensivo: 81, rebote_defensivo: 79, velocidad: 73, agilidad: 70, fuerza: 82 },
       Ert: { tiro_cercano: 83, bandeja_en_carrera: 70, tiro_media_distancia: 71, triple: 73, precision_pase: 77, manejo_balon: 78, defensa_interior: 77, defensa_exterior: 64, robo: 65, tapon: 74, rebote_ofensivo: 73, rebote_defensivo: 70, velocidad: 72, agilidad: 70, fuerza: 79 },
       Grinyo: { tiro_cercano: 62, bandeja_en_carrera: 60, tiro_media_distancia: 70, triple: 63, precision_pase: 70, manejo_balon: 49, defensa_interior: 71, defensa_exterior: 76, robo: 57, tapon: 55, rebote_ofensivo: 61, rebote_defensivo: 70, velocidad: 68, agilidad: 80, fuerza: 62 },
-      Jamo: { tiro_cercano: 68, bandeja_en_carrera: 69, tiro_media_distancia: 64, triple: 78, precision_pase: 76, manejo_balon: 59, defensa_interior: 81, defensa_exterior: 71, robo: 72, tapon: 82, rebote_ofensivo: 67, rebote_defensivo: 75, velocidad: 67, agilidad: 67, fuerza: 63 },
-      Llongueras: { tiro_cercano: 76, bandeja_en_carrera: 72, tiro_media_distancia: 65, triple: 76, precision_pase: 80, manejo_balon: 64, defensa_interior: 65, defensa_exterior: 69, robo: 68, tapon: 53, rebote_ofensivo: 78, rebote_defensivo: 67, velocidad: 81, agilidad: 73, fuerza: 75 },
+      Jamo: { tiro_cercano: 68, bandeja_en_carrera: 69, tiro_media_distancia: 65, triple: 78, precision_pase: 76, manejo_balon: 61, defensa_interior: 81, defensa_exterior: 71, robo: 72, tapon: 82, rebote_ofensivo: 67, rebote_defensivo: 75, velocidad: 67, agilidad: 67, fuerza: 63 },
+      Llongueras: { tiro_cercano: 76, bandeja_en_carrera: 72, tiro_media_distancia: 65, triple: 74, precision_pase: 77, manejo_balon: 63, defensa_interior: 65, defensa_exterior: 69, robo: 68, tapon: 53, rebote_ofensivo: 78, rebote_defensivo: 67, velocidad: 81, agilidad: 73, fuerza: 75 },
       Blasi: { tiro_cercano: 77, bandeja_en_carrera: 68, tiro_media_distancia: 64, triple: 60, precision_pase: 73, manejo_balon: 60, defensa_interior: 67, defensa_exterior: 67, robo: 73, tapon: 58, rebote_ofensivo: 63, rebote_defensivo: 71, velocidad: 75, agilidad: 61, fuerza: 78 },
       Batalla: { tiro_cercano: 61, bandeja_en_carrera: 68, tiro_media_distancia: 60, triple: 58, precision_pase: 66, manejo_balon: 51, defensa_interior: 63, defensa_exterior: 78, robo: 75, tapon: 67, rebote_ofensivo: 69, rebote_defensivo: 62, velocidad: 67, agilidad: 73, fuerza: 49 },
       Raset: { tiro_cercano: 68, bandeja_en_carrera: 62, tiro_media_distancia: 73, triple: 81, precision_pase: 72, manejo_balon: 61, defensa_interior: 62, defensa_exterior: 80, robo: 81, tapon: 59, rebote_ofensivo: 57, rebote_defensivo: 63, velocidad: 75, agilidad: 66, fuerza: 72 },
@@ -1969,7 +1969,7 @@
       Eric_Record_Breaker: { tiro_cercano: 91, bandeja_en_carrera: 87, tiro_media_distancia: 85, triple: 82, precision_pase: 99, manejo_balon: 94, defensa_interior: 85, defensa_exterior: 82, robo: 79, tapon: 89, rebote_ofensivo: 90, rebote_defensivo: 85, velocidad: 81, agilidad: 84, fuerza: 84 },
       Diaz_IF: { tiro_cercano: 80, bandeja_en_carrera: 72, tiro_media_distancia: 67, triple: 72, precision_pase: 84, manejo_balon: 76, defensa_interior: 78, defensa_exterior: 85, robo: 86, tapon: 74, rebote_ofensivo: 88, rebote_defensivo: 86, velocidad: 80, agilidad: 80, fuerza: 78 },
       Aleix_IF: { tiro_cercano: 86, bandeja_en_carrera: 88, tiro_media_distancia: 81, triple: 68, precision_pase: 84, manejo_balon: 85, defensa_interior: 65, defensa_exterior: 80, robo: 65, tapon: 65, rebote_ofensivo: 64, rebote_defensivo: 75, velocidad: 86, agilidad: 89, fuerza: 64 },
-      Llongueras_Flashback: { tiro_cercano: 89, bandeja_en_carrera: 88, tiro_media_distancia: 82, triple: 85, precision_pase: 85, manejo_balon: 88, defensa_interior: 74, defensa_exterior: 85, robo: 86, tapon: 72, rebote_ofensivo: 80, rebote_defensivo: 84, velocidad: 89, agilidad: 82, fuerza: 89 },
+      Llongueras_Flashback: { tiro_cercano: 89, bandeja_en_carrera: 88, tiro_media_distancia: 80, triple: 82, precision_pase: 85, manejo_balon: 88, defensa_interior: 71, defensa_exterior: 85, robo: 86, tapon: 72, rebote_ofensivo: 82, rebote_defensivo: 84, velocidad: 89, agilidad: 82, fuerza: 89 },
       Raset_Flashback: { tiro_cercano: 80, bandeja_en_carrera: 76, tiro_media_distancia: 84, triple: 91, precision_pase: 87, manejo_balon: 79, defensa_interior: 75, defensa_exterior: 90, robo: 89, tapon: 76, rebote_ofensivo: 74, rebote_defensivo: 73, velocidad: 88, agilidad: 82, fuerza: 79 }
     };
 
@@ -2372,7 +2372,8 @@
     }
 
     function cardImage(card) {
-      return card?.image_path || `cards/${card?.name || 'Eric'}_Card.png`;
+      const path = card?.image_path || `cards/${card?.name || 'Eric'}_Card.png`;
+      return `${path}?v=2`;
     }
 
     function drawStarterCardIds() {
