@@ -2284,6 +2284,75 @@
       .ut-attr-pill.high { background:rgba(217,255,141,.16); color:#d9ff8d; border:1px solid rgba(217,255,141,.35); }
       .ut-attr-pill.mid { background:rgba(255,180,84,.16); color:#ffb454; border:1px solid rgba(255,180,84,.35); }
       .ut-attr-pill.low { background:rgba(255,123,114,.14); color:#ff8b7b; border:1px solid rgba(255,123,114,.3); }
+      .ut-market-tabs { display:grid; grid-template-columns:repeat(2, minmax(145px, 200px)); gap:4px; width:fit-content; margin:0 auto 18px; padding:4px; background:#0c181a; border:1px solid #315c59; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+      .ut-market-tab { padding:9px 18px; border-radius:999px; background:transparent; border:0; color:#9cbab3; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; transition:all .16s ease; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+      .ut-market-tab:hover { color:#fff; }
+      .ut-market-tab.active { background:#d9ff8d; color:#102021; box-shadow:0 4px 12px rgba(217,255,141,.28); }
+      .ut-badge-count { display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#ff6b6b; color:#fff; font-size:10px; font-weight:900; }
+      .ut-daily-timer { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; background:#0c181a; border:1px solid #315c59; color:#c0d4d0; font-size:12px; font-weight:700; white-space:nowrap; }
+      .ut-daily-timer strong { color:#d9ff8d; font-variant-numeric:tabular-nums; }
+      .ut-daily-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+      .ut-daily-card { position:relative; padding:12px; border-radius:14px; background:linear-gradient(180deg, #152b2d 0%, #0e1e20 100%); border:1.5px solid #37605c; display:flex; flex-direction:column; transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease; cursor:pointer; }
+      .ut-daily-card:hover { transform:translateY(-4px); border-color:#d9ff8d; box-shadow:0 14px 30px rgba(0,0,0,.5); }
+      .ut-daily-card.tier-gold { border-color:rgba(244,197,66,.75); box-shadow:0 8px 24px rgba(244,197,66,.12); }
+      .ut-daily-card.tier-silver { border-color:rgba(195,214,230,.55); }
+      .ut-daily-card.tier-bronze { border-color:rgba(205,137,88,.55); }
+      .ut-daily-tier-tag { position:absolute; top:10px; right:10px; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; background:rgba(10,18,21,.88); border:1px solid #37605c; color:#c0d4d0; }
+      .ut-daily-card.tier-gold .ut-daily-tier-tag { color:#f4c542; border-color:rgba(244,197,66,.55); }
+      .ut-daily-card.tier-silver .ut-daily-tier-tag { color:#d2dce6; border-color:rgba(210,220,230,.45); }
+      .ut-daily-card.tier-bronze .ut-daily-tier-tag { color:#e09a5b; border-color:rgba(224,154,91,.45); }
+      .ut-daily-card > img { display:block; width:100%; aspect-ratio:2 / 3; object-fit:contain; border-radius:8px; }
+      .ut-daily-card button { width:100%; margin-top:10px; padding:9px; border-radius:8px; font-size:12px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+      .ut-daily-card button .ut-coin-img { width:15px; height:15px; margin:0; }
+      .ut-daily-card button:disabled { cursor:not-allowed; opacity:.55; }
+      .ut-trade-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:16px; padding:10px 12px; background:#102021; border:1px solid #315c59; border-radius:12px; }
+      .ut-trade-subtabs { display:flex; gap:8px; flex-wrap:wrap; }
+      .ut-trade-subtab { padding:8px 13px; border-radius:8px; background:#132628; border:1px solid #315c59; color:#9cbab3; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+      .ut-trade-subtab.active { background:rgba(217,255,141,.18); border-color:#d9ff8d; color:#d9ff8d; }
+      .ut-trade-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:14px; }
+      .ut-trade-card { background:#132628; border:1px solid #37605c; border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:9px; transition:border-color .15s ease, transform .15s ease; }
+      .ut-trade-card:hover { border-color:#d9ff8d; transform:translateY(-2px); }
+      .ut-trade-card-head { display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:11px; color:#9cbab3; }
+      .ut-trade-card-head strong { color:#fff; font-size:12px; }
+      .ut-trade-card-img { display:block; width:100%; max-width:155px; margin:0 auto; aspect-ratio:2 / 3; object-fit:contain; border-radius:6px; cursor:pointer; }
+      .ut-trade-card-meta { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#9cbab3; padding:5px 8px; border-radius:7px; background:#0d1b1d; }
+      .ut-trade-card-meta strong { color:#d9ff8d; }
+      .ut-trade-section-title { margin:18px 0 10px; font-size:13px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; color:#d9ff8d; display:flex; align-items:center; gap:8px; }
+      .ut-offer-list { display:grid; gap:12px; }
+      .ut-offer-card { background:#102021; border:1px solid #315c59; border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:12px; }
+      .ut-offer-card.needs-action { border-color:#d9ff8d; box-shadow:0 0 18px rgba(217,255,141,.12); }
+      .ut-offer-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; color:#9cbab3; }
+      .ut-offer-head strong { color:#fff; }
+      .ut-offer-status { padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+      .ut-offer-status.pending { background:rgba(255,180,84,.18); color:#ffb454; border:1px solid rgba(255,180,84,.45); }
+      .ut-offer-status.accepted { background:rgba(46,255,123,.16); color:#2eff7b; border:1px solid rgba(46,255,123,.4); }
+      .ut-offer-status.declined { background:rgba(255,107,107,.16); color:#ff8b7b; border:1px solid rgba(255,107,107,.4); }
+      .ut-offer-body { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; }
+      .ut-offer-side { display:flex; align-items:center; gap:10px; padding:10px; border-radius:10px; background:#132628; border:1px solid #264947; min-width:0; }
+      .ut-offer-side > img { width:46px; height:68px; object-fit:contain; border-radius:5px; flex-shrink:0; cursor:pointer; }
+      .ut-offer-coins-pill .ut-coin-img { width:15px; height:15px; margin:0; flex-shrink:0; }
+      .ut-offer-side-info { min-width:0; }
+      .ut-offer-side-label { font-size:10px; color:#9cbab3; text-transform:uppercase; letter-spacing:.05em; }
+      .ut-offer-side-name { font-size:13px; font-weight:900; color:#fff; }
+      .ut-offer-coins-pill { display:inline-flex; align-items:center; gap:4px; margin-top:4px; padding:3px 8px; border-radius:999px; background:#0b1719; border:1px solid #37605c; color:#d9ff8d; font-size:11px; font-weight:900; }
+      .ut-offer-arrow { font-size:20px; font-weight:900; color:#d9ff8d; text-align:center; }
+      .ut-offer-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+      .ut-btn-accept { background:#2ecc71 !important; border:1px solid #2ecc71 !important; color:#09170f !important; font-weight:900; border-radius:8px; padding:8px 14px; font-size:12px; cursor:pointer; }
+      .ut-btn-counter { background:#f39c12 !important; border:1px solid #f39c12 !important; color:#1c1100 !important; font-weight:900; border-radius:8px; padding:8px 14px; font-size:12px; cursor:pointer; }
+      .ut-btn-decline { background:#e74c3c !important; border:1px solid #e74c3c !important; color:#fff !important; font-weight:900; border-radius:8px; padding:8px 14px; font-size:12px; cursor:pointer; }
+      .ut-btn-accept:hover, .ut-btn-counter:hover, .ut-btn-decline:hover { filter:brightness(1.1); transform:translateY(-1px); }
+      .ut-trade-form-row { display:grid; gap:8px; margin-top:14px; padding:12px; background:#0c181a; border:1px solid #315c59; border-radius:10px; }
+      .ut-trade-form-row label { font-size:12px; font-weight:800; color:#cfe1ff; }
+      .ut-trade-form-row input, .ut-trade-form-row select { background:#132628; border:1px solid #37605c; color:#fff; border-radius:8px; padding:8px 10px; font-size:13px; }
+      .ut-trade-pick-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(115px, 1fr)); gap:10px; margin-top:10px; max-height:290px; overflow-y:auto; padding:4px; }
+      .ut-trade-pick { padding:7px; border-radius:9px; background:#132628; border:1.5px solid #315c59; cursor:pointer; text-align:center; transition:all .14s ease; }
+      .ut-trade-pick:hover { border-color:#9cbab3; }
+      .ut-trade-pick.selected { border-color:#d9ff8d; background:rgba(217,255,141,.14); box-shadow:0 0 12px rgba(217,255,141,.22); }
+      .ut-trade-pick img { display:block; width:100%; aspect-ratio:2 / 3; object-fit:contain; border-radius:5px; }
+      .ut-trade-pick span { display:block; margin-top:5px; font-size:11px; font-weight:800; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .ut-trade-hint { font-size:11px; color:#9cbab3; }
+      .ut-trade-hint.warn { color:#ffb454; font-weight:700; }
+      @media (max-width:860px) { .ut-daily-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .ut-offer-body { grid-template-columns:1fr; } }
     `;
 
     if (!document.getElementById('sim-style-root')) {
@@ -2322,6 +2391,8 @@
       statsRecorded: false,
       selectionFormat: null,
       marketIndex: 0,
+      marketSubView: 'buy',      // 'buy' | 'trades'
+      tradeSubView: 'explore',   // 'explore' | 'my'
       specialEventIndex: 0, // <-- 0 = TOTW (Jugadores de la semana), 1 = Record Breaker
       lineupFormat: '5vs5', // <-- Formato activo en la pizarra de Mi Quinteto
       lineupDraft: null,      // <-- Borrador temporal de la pizarra
@@ -2349,13 +2420,18 @@
       profile: null,
       catalog: ULTIMATE_CARD_CATALOG,
       ownedIds: new Set(),
+      ownedAcquiredAt: {},
       playerStats: {},
       savedLineups: { '2vs2': [], '3vs3': [], '4vs4': [], '5vs5': [] }, // <-- Quintetos guardados
       loading: false,
       initialized: false,
       error: '',
       welcomeCards: [],
-      welcomePending: false
+      welcomePending: false,
+      dailyMarketIds: [],
+      dailyMarketDate: null,
+      tradeHub: { listings: [], my_listings: [], incoming_offers: [], outgoing_offers: [] },
+      tradeLoading: false
     };
     
     function escapeHtml(value) {
@@ -2461,8 +2537,7 @@
         else mergedCatalog.push(sp);
       });
       clubState.catalog = mergedCatalog;
-      let { data: owned } = await supabaseClient.from('user_cards').select('card_id').eq('user_id', user.id);
-      if (!owned?.length) {
+        let { data: owned } = await supabaseClient.from('user_cards').select('card_id, acquired_at').eq('user_id', user.id);      if (!owned?.length) {
         const starterCards = drawStarterCardIds();
         const { error: starterError } = await supabaseClient.from('user_cards').insert(starterCards.map(cardId => ({ user_id: user.id, card_id: cardId })));
         if (starterError && starterError.code !== '23505') clubState.error = starterError.message;
@@ -2474,6 +2549,7 @@
         clubState.playerStats = Object.fromEntries(savedStats.map(row => [row.card_id, row.stats]));
       }
       clubState.ownedIds = new Set((owned || []).map(item => item.card_id));
+      clubState.ownedAcquiredAt = Object.fromEntries((owned || []).map(item => [item.card_id, item.acquired_at]));
       if (profile.lineups && typeof profile.lineups === 'object') {
         localStorage.setItem(getLineupStorageKey(), JSON.stringify(profile.lineups));
       }
@@ -2498,6 +2574,7 @@
         console.warn('Error al verificar bonus diario:', e);
       }
 
+      await Promise.all([loadDailyMarket(), loadTradeHub()]);
       clubState.loading = false;
       clubState.initialized = true;
     }
@@ -6470,6 +6547,792 @@
       `;
     }
 
+    let dailyMarketCountdownInterval = null;
+
+    function getMadridCountdownInfo() {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      const get = type => Number(parts.find(p => p.type === type)?.value || 0);
+      const pad = n => String(n).padStart(2, '0');
+      const madridDate = `${get('year')}-${pad(get('month'))}-${pad(get('day'))}`;
+      const elapsed = (get('hour') * 3600) + (get('minute') * 60) + get('second');
+      const remaining = Math.max(0, 86400 - elapsed);
+      const hh = Math.floor(remaining / 3600);
+      const mm = Math.floor((remaining % 3600) / 60);
+      const ss = remaining % 60;
+      return { madridDate, remaining, formatted: `${pad(hh)}:${pad(mm)}:${pad(ss)}` };
+    }
+
+    function ensureDailyMarketTimer() {
+      if (dailyMarketCountdownInterval) return;
+      dailyMarketCountdownInterval = setInterval(() => {
+        const elTimer = document.getElementById('ut-daily-countdown');
+        if (!elTimer) return;
+        const info = getMadridCountdownInfo();
+        elTimer.textContent = info.formatted;
+        if (clubState.dailyMarketDate && clubState.dailyMarketDate !== info.madridDate) {
+          loadDailyMarket().then(() => {
+            if (simulationState.clubView === 'market' && simulationState.marketSubView === 'buy') {
+              renderSimulationScreen();
+            }
+          });
+        }
+      }, 1000);
+    }
+
+    function formatTimeRemaining(isoString) {
+      const diffMs = new Date(isoString).getTime() - Date.now();
+      if (diffMs <= 0) return 'Expirado';
+      const totalMins = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMins / 1440);
+      const hours = Math.floor((totalMins % 1440) / 60);
+      const mins = totalMins % 60;
+      if (days > 0) return `${days}d ${hours}h`;
+      if (hours > 0) return `${hours}h ${mins}m`;
+      return `${Math.max(1, mins)}m`;
+    }
+
+    async function loadDailyMarket() {
+      if (supabaseClient && clubState.session) {
+        try {
+          const { data, error } = await supabaseClient.rpc('get_daily_market');
+          if (!error && data && Array.isArray(data.card_ids)) {
+            clubState.dailyMarketIds = data.card_ids;
+            clubState.dailyMarketDate = data.date || getMadridCountdownInfo().madridDate;
+            return;
+          }
+        } catch (err) {
+          console.warn('Error cargando mercado diario:', err);
+        }
+      }
+      // Fallback local si no hay Supabase
+      const regular = clubState.catalog.filter(c => !c.isSpecial && !ULTIMATE_SPECIAL_CARDS.some(s => s.id === c.id));
+      clubState.dailyMarketIds = regular.slice(0, 4).map(c => c.id);
+      clubState.dailyMarketDate = getMadridCountdownInfo().madridDate;
+    }
+
+    async function loadTradeHub() {
+      if (!supabaseClient || !clubState.session) return;
+      try {
+        clubState.tradeLoading = true;
+        const { data, error } = await supabaseClient.rpc('get_trade_hub');
+        if (!error && data) {
+          clubState.tradeHub = {
+            listings: data.listings || [],
+            my_listings: data.my_listings || [],
+            incoming_offers: data.incoming_offers || [],
+            outgoing_offers: data.outgoing_offers || []
+          };
+        }
+      } catch (err) {
+        console.warn('Error cargando intercambios:', err);
+      } finally {
+        clubState.tradeLoading = false;
+      }
+    }
+
+    function countPendingTradeActions() {
+      const hub = clubState.tradeHub || {};
+      const incomingAction = (hub.incoming_offers || []).filter(o => o.status === 'pending_seller').length;
+      const outgoingAction = (hub.outgoing_offers || []).filter(o => o.status === 'pending_buyer').length;
+      return incomingAction + outgoingAction;
+    }
+
+    function openCreateListingModal() {
+      const hub = clubState.tradeHub || {};
+      const myActiveListings = hub.my_listings || [];
+      if (myActiveListings.length >= 3) {
+        alert('Ya tienes el máximo de 3 intercambios activos a la vez.');
+        return;
+      }
+      const alreadyListedIds = new Set(myActiveListings.map(l => l.card_id));
+      const availableCards = clubState.catalog
+        .filter(c => clubState.ownedIds.has(c.id) && !alreadyListedIds.has(c.id))
+        .sort((a, b) => (b.overall - a.overall) || cleanPlayerName(a.name).localeCompare(cleanPlayerName(b.name)));
+
+      if (!availableCards.length) {
+        alert('No tienes más cartas disponibles para publicar.');
+        return;
+      }
+
+      const getLockHoursLeft = cardId => {
+        const acq = clubState.ownedAcquiredAt?.[cardId];
+        if (!acq) return 0;
+        const diffMs = (new Date(acq).getTime() + 48 * 3600000) - Date.now();
+        return diffMs > 0 ? Math.ceil(diffMs / 3600000) : 0;
+      };
+
+      const firstUnlocked = availableCards.find(c => getLockHoursLeft(c.id) === 0);
+      let selectedCardId = firstUnlocked ? firstUnlocked.id : null;
+
+      const modal = document.createElement('div');
+      modal.className = 'ut-swap-backdrop';
+      modal.innerHTML = `
+        <div class="ut-swap-window">
+          <button class="ut-close" type="button" aria-label="Cerrar">×</button>
+          <h3>Plantear intercambio</h3>
+          <p>Elige 1 carta de tu club (${myActiveListings.length}/3 publicaciones activas) y cuánto tiempo estará en el mercado.</p>
+
+          <div class="ut-trade-pick-grid" id="ut-list-pick-grid">
+            ${availableCards.map(c => {
+              const lockH = getLockHoursLeft(c.id);
+              const isLocked = lockH > 0;
+              return `
+                <div class="ut-trade-pick ${c.id === selectedCardId ? 'selected' : ''}" ${isLocked ? `style="opacity:.45; cursor:not-allowed;" title="Bloqueada: disponible en ${lockH}h"` : `data-pick-card="${c.id}"`}>
+                  <img src="${cardImage(c)}" alt="${escapeHtml(c.name)}">
+                  <span>${isLocked ? `🔒 ${lockH}h · ` : ''}${escapeHtml(cleanPlayerName(c.name))}${c.isSpecial ? ' ✨' : ''} (${c.overall})</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="ut-trade-form-row">
+            <label for="ut-list-duration">Duración en el mercado</label>
+            <select id="ut-list-duration">
+              <option value="24">24 horas</option>
+              <option value="72" selected>3 días</option>
+              <option value="168">1 semana</option>
+            </select>
+            <div class="ut-trade-hint">Si alguien negocia cuando queden menos de 24h, el plazo se alargará automáticamente 24h.</div>
+          </div>
+
+          <div class="ut-error" id="ut-list-error" style="margin-top:8px;"></div>
+          <div class="ut-offer-actions" style="margin-top:12px;">
+            <button type="button" class="sim-action-button" id="ut-list-cancel">Cancelar</button>
+            <button type="button" class="ut-primary sim-action-button" id="ut-list-submit" ${selectedCardId ? '' : 'disabled'}>Publicar carta</button>
+          </div>
+        </div>
+      `;
+
+      modal.addEventListener('click', event => {
+        if (event.target === modal || event.target.closest('.ut-close') || event.target.closest('#ut-list-cancel')) {
+          modal.remove();
+          return;
+        }
+        const pick = event.target.closest('[data-pick-card]');
+        if (pick) {
+          selectedCardId = pick.dataset.pickCard;
+          modal.querySelectorAll('[data-pick-card]').forEach(el => el.classList.toggle('selected', el.dataset.pickCard === selectedCardId));
+        }
+      });
+
+      modal.querySelector('#ut-list-submit')?.addEventListener('click', async event => {
+        const btn = event.currentTarget;
+        const errEl = modal.querySelector('#ut-list-error');
+        const duration = Number(modal.querySelector('#ut-list-duration')?.value || 72);
+        btn.disabled = true;
+        errEl.textContent = '';
+        try {
+          const { error } = await supabaseClient.rpc('create_trade_listing', {
+            p_card_id: selectedCardId,
+            p_duration_hours: duration
+          });
+          if (error) throw error;
+          modal.remove();
+          simulationState.tradeSubView = 'my';
+          await loadTradeHub();
+          renderSimulationScreen();
+        } catch (err) {
+          errEl.textContent = err.message || 'No se pudo publicar el intercambio.';
+          btn.disabled = false;
+        }
+      });
+
+      document.body.appendChild(modal);
+    }
+
+    async function openMakeOfferModal(listing) {
+      const targetCard = cardById(listing.card_id);
+      if (!targetCard) return;
+
+      const { data: eligibleIds, error: candError } = await supabaseClient.rpc('get_offer_candidates', {
+        p_listing_id: listing.id
+      });
+      if (candError) {
+        alert(candError.message);
+        return;
+      }
+
+      const eligibleCards = (eligibleIds || [])
+        .map(id => cardById(id))
+        .filter(Boolean)
+        .sort((a, b) => (b.overall - a.overall) || cleanPlayerName(a.name).localeCompare(cleanPlayerName(b.name)));
+
+      const myCoins = Number(clubState.profile?.coins || 0);
+      const minMarketPrice = Number(targetCard.price || 0);
+      const sellerNeedsCard = Number(listing.seller_card_count || 0) <= 2;
+
+      let selectedCardId = sellerNeedsCard && eligibleCards.length ? eligibleCards[0].id : null;
+
+      const modal = document.createElement('div');
+      modal.className = 'ut-swap-backdrop';
+      modal.innerHTML = `
+        <div class="ut-swap-window">
+          <button class="ut-close" type="button" aria-label="Cerrar">×</button>
+          <h3>Negociar por ${escapeHtml(cleanPlayerName(targetCard.name))}${targetCard.isSpecial ? ' ✨' : ''}</h3>
+          <p>Propietario: <strong>${escapeHtml(listing.seller_name)}</strong> · Valor de mercado: <strong style="color:#d9ff8d">${minMarketPrice.toLocaleString('es-ES')}</strong> monedas</p>
+
+          <div class="ut-trade-form-row">
+            <label>1. Carta a ofrecer (opcional · pulsa de nuevo para quitarla)</label>
+            ${sellerNeedsCard ? '<div class="ut-trade-hint warn">Este club solo tiene 2 cartas: es obligatorio incluir una carta en la oferta.</div>' : ''}
+            ${eligibleCards.length ? `
+              <div class="ut-trade-pick-grid">
+                ${eligibleCards.map(c => `
+                  <div class="ut-trade-pick ${c.id === selectedCardId ? 'selected' : ''}" data-offer-card="${c.id}">
+                    <img src="${cardImage(c)}" alt="${escapeHtml(c.name)}">
+                    <span>${escapeHtml(cleanPlayerName(c.name))}${c.isSpecial ? ' ✨' : ''} (${c.overall})</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<div class="ut-trade-hint warn">No tienes cartas que el vendedor no tenga ya. Solo puedes ofertar con monedas.</div>'}
+          </div>
+
+          <div class="ut-trade-form-row">
+            <label for="ut-offer-coins">2. Monedas (tu saldo: ${myCoins.toLocaleString('es-ES')})</label>
+            <input type="number" id="ut-offer-coins" min="0" max="${myCoins}" step="50" value="${selectedCardId ? 0 : Math.min(minMarketPrice, myCoins)}">
+            <div class="ut-trade-hint" id="ut-offer-coins-hint"></div>
+          </div>
+
+          <div class="ut-error" id="ut-offer-error" style="margin-top:8px;"></div>
+          <div class="ut-offer-actions" style="margin-top:12px;">
+            <button type="button" class="sim-action-button" id="ut-offer-cancel">Cancelar</button>
+            <button type="button" class="ut-primary sim-action-button" id="ut-offer-submit">Enviar oferta</button>
+          </div>
+        </div>
+      `;
+
+      const coinsInput = modal.querySelector('#ut-offer-coins');
+      const hintEl = modal.querySelector('#ut-offer-coins-hint');
+      const updateHint = () => {
+        if (selectedCardId) {
+          const picked = cardById(selectedCardId);
+          hintEl.textContent = `Ofreces a ${cleanPlayerName(picked?.name)} + monedas extra opcionales (desde 0).`;
+          coinsInput.min = '0';
+        } else {
+          hintEl.textContent = `Oferta de solo monedas: mínimo ${minMarketPrice.toLocaleString('es-ES')} monedas (precio de mercado).`;
+          coinsInput.min = String(minMarketPrice);
+          if (Number(coinsInput.value || 0) < minMarketPrice) coinsInput.value = String(minMarketPrice);
+        }
+      };
+      updateHint();
+
+      modal.addEventListener('click', event => {
+        if (event.target === modal || event.target.closest('.ut-close') || event.target.closest('#ut-offer-cancel')) {
+          modal.remove();
+          return;
+        }
+        const pick = event.target.closest('[data-offer-card]');
+        if (pick) {
+          const clickedId = pick.dataset.offerCard;
+          if (selectedCardId === clickedId) {
+            if (!sellerNeedsCard) selectedCardId = null;
+          } else {
+            selectedCardId = clickedId;
+          }
+          modal.querySelectorAll('[data-offer-card]').forEach(el => el.classList.toggle('selected', el.dataset.offerCard === selectedCardId));
+          if (selectedCardId && Number(coinsInput.value) === minMarketPrice) coinsInput.value = '0';
+          updateHint();
+        }
+      });
+
+      modal.querySelector('#ut-offer-submit')?.addEventListener('click', async event => {
+        const btn = event.currentTarget;
+        const errEl = modal.querySelector('#ut-offer-error');
+        const coins = Math.max(0, Math.floor(Number(coinsInput.value || 0)));
+        errEl.textContent = '';
+
+        if (coins > myCoins) { errEl.textContent = 'No tienes suficientes monedas.'; return; }
+        if (!selectedCardId && sellerNeedsCard) { errEl.textContent = 'Debes incluir una carta porque el vendedor solo tiene 2 cartas.'; return; }
+        if (!selectedCardId && coins < minMarketPrice) { errEl.textContent = `Sin carta, el mínimo son ${minMarketPrice.toLocaleString('es-ES')} monedas.`; return; }
+
+        btn.disabled = true;
+        try {
+          const { error } = await supabaseClient.rpc('create_trade_offer', {
+            p_listing_id: listing.id,
+            p_offered_card_id: selectedCardId,
+            p_offered_coins: coins
+          });
+          if (error) throw error;
+          modal.remove();
+          simulationState.tradeSubView = 'my';
+          await loadTradeHub();
+          renderSimulationScreen();
+        } catch (err) {
+          errEl.textContent = err.message || 'No se pudo enviar la oferta.';
+          btn.disabled = false;
+        }
+      });
+
+      document.body.appendChild(modal);
+    }
+
+    async function openCounterOfferModal(offer) {
+      const sellerCard = cardById(offer.seller_card_id);
+      if (!sellerCard) return;
+
+      const { data: buyerCardIds, error: candError } = await supabaseClient.rpc('get_counter_candidates', {
+        p_offer_id: offer.id
+      });
+      if (candError) {
+        alert(candError.message);
+        return;
+      }
+
+      const buyerCards = (buyerCardIds || [])
+        .map(id => cardById(id))
+        .filter(Boolean)
+        .sort((a, b) => (b.overall - a.overall) || cleanPlayerName(a.name).localeCompare(cleanPlayerName(b.name)));
+
+      const minMarketPrice = Number(sellerCard.price || 0);
+      const sellerHasOnlyTwo = clubState.ownedIds.size <= 2;
+      let selectedCardId = offer.offered_card_id || (sellerHasOnlyTwo && buyerCards.length ? buyerCards[0].id : null);
+
+      const modal = document.createElement('div');
+      modal.className = 'ut-swap-backdrop';
+      modal.innerHTML = `
+        <div class="ut-swap-window">
+          <button class="ut-close" type="button" aria-label="Cerrar">×</button>
+          <h3>Contraofertar a ${escapeHtml(offer.buyer_name)}</h3>
+          <p>Por tu <strong>${escapeHtml(cleanPlayerName(sellerCard.name))}</strong> · Oferta inicial: <strong>${offer.offered_card_id ? cleanPlayerName(cardById(offer.offered_card_id)?.name) : 'Sin carta'}</strong> + <strong style="color:#d9ff8d">${Number(offer.offered_coins || 0).toLocaleString('es-ES')}</strong> monedas.</p>
+
+          <div class="ut-trade-form-row">
+            <label>1. Carta que pides de su club (pulsa de nuevo para pedir solo monedas)</label>
+            ${sellerHasOnlyTwo ? '<div class="ut-trade-hint warn">Tienes 2 cartas en tu club: debes incluir una carta en la contraoferta.</div>' : ''}
+            ${buyerCards.length ? `
+              <div class="ut-trade-pick-grid">
+                ${buyerCards.map(c => `
+                  <div class="ut-trade-pick ${c.id === selectedCardId ? 'selected' : ''}" data-counter-card="${c.id}">
+                    <img src="${cardImage(c)}" alt="${escapeHtml(c.name)}">
+                    <span>${escapeHtml(cleanPlayerName(c.name))}${c.isSpecial ? ' ✨' : ''} (${c.overall})</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : '<div class="ut-trade-hint">El comprador no tiene otras cartas que te falten. Puedes subir las monedas.</div>'}
+          </div>
+
+          <div class="ut-trade-form-row">
+            <label for="ut-counter-coins">2. Monedas que pides</label>
+            <input type="number" id="ut-counter-coins" min="0" step="50" value="${Number(offer.offered_coins || 0) + 100}">
+            <div class="ut-trade-hint" id="ut-counter-hint"></div>
+          </div>
+
+          <div class="ut-error" id="ut-counter-error" style="margin-top:8px;"></div>
+          <div class="ut-offer-actions" style="margin-top:12px;">
+            <button type="button" class="sim-action-button" id="ut-counter-cancel">Cancelar</button>
+            <button type="button" class="ut-btn-counter" id="ut-counter-submit">Enviar contraoferta</button>
+          </div>
+        </div>
+      `;
+
+      const coinsInput = modal.querySelector('#ut-counter-coins');
+      const hintEl = modal.querySelector('#ut-counter-hint');
+
+      const updateHint = () => {
+        const sameCard = (selectedCardId || '') === (offer.offered_card_id || '');
+        if (!selectedCardId) {
+          const minCoins = sameCard ? Math.max(minMarketPrice, Number(offer.offered_coins || 0) + 1) : minMarketPrice;
+          hintEl.textContent = `Solo monedas: mínimo ${minCoins.toLocaleString('es-ES')} monedas.`;
+          coinsInput.min = String(minCoins);
+          if (Number(coinsInput.value || 0) < minCoins) coinsInput.value = String(minCoins);
+        } else if (sameCard) {
+          const minCoins = Number(offer.offered_coins || 0) + 1;
+          hintEl.textContent = `Misma carta ofrecida: solo puedes pedir más monedas (mínimo ${minCoins.toLocaleString('es-ES')}).`;
+          coinsInput.min = String(minCoins);
+          if (Number(coinsInput.value || 0) < minCoins) coinsInput.value = String(minCoins);
+        } else {
+          hintEl.textContent = `Has cambiado de carta: puedes bajar, igualar o subir las monedas libremente (desde 0).`;
+          coinsInput.min = '0';
+        }
+      };
+      updateHint();
+
+      modal.addEventListener('click', event => {
+        if (event.target === modal || event.target.closest('.ut-close') || event.target.closest('#ut-counter-cancel')) {
+          modal.remove();
+          return;
+        }
+        const pick = event.target.closest('[data-counter-card]');
+        if (pick) {
+          const clickedId = pick.dataset.counterCard;
+          if (selectedCardId === clickedId) {
+            if (!sellerHasOnlyTwo) selectedCardId = null;
+          } else {
+            selectedCardId = clickedId;
+          }
+          modal.querySelectorAll('[data-counter-card]').forEach(el => el.classList.toggle('selected', el.dataset.counterCard === selectedCardId));
+          updateHint();
+        }
+      });
+
+      modal.querySelector('#ut-counter-submit')?.addEventListener('click', async event => {
+        const btn = event.currentTarget;
+        const errEl = modal.querySelector('#ut-counter-error');
+        const coins = Math.max(0, Math.floor(Number(coinsInput.value || 0)));
+        const sameCard = (selectedCardId || '') === (offer.offered_card_id || '');
+        errEl.textContent = '';
+
+        if (!selectedCardId && sellerHasOnlyTwo) { errEl.textContent = 'Debes pedir una carta porque solo tienes 2 cartas.'; return; }
+        if (!selectedCardId && coins < minMarketPrice) { errEl.textContent = `Si pides solo monedas, el mínimo son ${minMarketPrice.toLocaleString('es-ES')}.`; return; }
+        if (sameCard && coins <= Number(offer.offered_coins || 0)) { errEl.textContent = 'Con la misma carta debes pedir más monedas.'; return; }
+
+        btn.disabled = true;
+        try {
+          const { error } = await supabaseClient.rpc('counter_trade_offer', {
+            p_offer_id: offer.id,
+            p_counter_card_id: selectedCardId,
+            p_counter_coins: coins
+          });
+          if (error) throw error;
+          modal.remove();
+          await loadTradeHub();
+          renderSimulationScreen();
+        } catch (err) {
+          errEl.textContent = err.message || 'No se pudo enviar la contraoferta.';
+          btn.disabled = false;
+        }
+      });
+
+      document.body.appendChild(modal);
+    }
+
+    function renderOfferRowHtml(offer, role) {
+      const sellerCard = cardById(offer.seller_card_id);
+      const isCountered = offer.status === 'pending_buyer' || (offer.counter_coins !== null && offer.counter_coins !== undefined);
+      const shownCardId = isCountered ? offer.counter_card_id : offer.offered_card_id;
+      const shownCoins = isCountered ? Number(offer.counter_coins || 0) : Number(offer.offered_coins || 0);
+      const shownCard = shownCardId ? cardById(shownCardId) : null;
+      const coinIcon = `<img src="images/moneda.png" alt="🪙" class="ut-coin-img">`;
+
+      const statusMeta = {
+        pending_seller: { label: role === 'incoming' ? 'Te han ofertado' : 'Esperando respuesta', cls: 'pending' },
+        pending_buyer: { label: role === 'outgoing' ? 'Contraoferta recibida' : 'Contraoferta enviada', cls: 'pending' },
+        accepted: { label: 'Intercambio completado', cls: 'accepted' },
+        declined: { label: 'Declinada', cls: 'declined' },
+        cancelled: { label: 'Cancelada', cls: 'declined' },
+        expired: { label: 'Expirada', cls: 'declined' }
+      }[offer.status] || { label: offer.status, cls: 'pending' };
+
+      const needsMyAction = (role === 'incoming' && offer.status === 'pending_seller') || (role === 'outgoing' && offer.status === 'pending_buyer');
+      const isFinished = !offer.status.startsWith('pending');
+
+      let actionsHtml = '';
+      if (role === 'incoming' && offer.status === 'pending_seller') {
+        actionsHtml = `
+          <div class="ut-offer-actions">
+            <button type="button" class="ut-btn-accept" data-trade-accept="${offer.id}">Aceptar</button>
+            <button type="button" class="ut-btn-counter" data-trade-counter="${offer.id}">Contraofertar</button>
+            <button type="button" class="ut-btn-decline" data-trade-decline="${offer.id}">Declinar</button>
+          </div>
+        `;
+      } else if (role === 'outgoing' && offer.status === 'pending_buyer') {
+        actionsHtml = `
+          <div class="ut-offer-actions">
+            <button type="button" class="ut-btn-accept" data-trade-accept="${offer.id}">Aceptar contraoferta</button>
+            <button type="button" class="ut-btn-decline" data-trade-decline="${offer.id}">Declinar</button>
+          </div>
+        `;
+      } else if (role === 'outgoing' && offer.status === 'pending_seller') {
+        actionsHtml = `
+          <div class="ut-offer-actions">
+            <button type="button" class="sim-action-button" data-trade-decline="${offer.id}">Retirar oferta</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="ut-offer-card ${needsMyAction ? 'needs-action' : ''}">
+          <div class="ut-offer-head">
+            <div>
+              ${role === 'incoming'
+                ? `Oferta de <strong>${escapeHtml(offer.buyer_name)}</strong>`
+                : `Negociación con <strong>${escapeHtml(offer.seller_name)}</strong>`}
+              ${offer.status.startsWith('pending') ? ` · ⏱ ${formatTimeRemaining(offer.listing_expires_at)}` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="ut-offer-status ${statusMeta.cls}">${statusMeta.label}</span>
+              ${isFinished ? `<button type="button" class="sim-action-button" style="padding:2px 7px; font-size:11px; line-height:1.2;" data-trade-dismiss="${offer.id}" title="Ocultar del historial">×</button>` : ''}
+            </div>
+          </div>
+
+          <div class="ut-offer-body">
+            <div class="ut-offer-side">
+              ${sellerCard ? `<img src="${cardImage(sellerCard)}" alt="${escapeHtml(sellerCard.name)}" data-ut-card="${sellerCard.id}">` : ''}
+              <div class="ut-offer-side-info">
+                <div class="ut-offer-side-label">${role === 'incoming' ? 'Tu carta' : 'Carta solicitada'}</div>
+                <div class="ut-offer-side-name">${escapeHtml(cleanPlayerName(sellerCard?.name || offer.seller_card_id))}${sellerCard?.isSpecial ? ' ✨' : ''}</div>
+              </div>
+            </div>
+
+            <div class="ut-offer-arrow">⇄</div>
+
+            <div class="ut-offer-side">
+              ${shownCard ? `<img src="${cardImage(shownCard)}" alt="${escapeHtml(shownCard.name)}" data-ut-card="${shownCard.id}">` : ''}
+              <div class="ut-offer-side-info">
+                <div class="ut-offer-side-label">${isCountered ? 'Contraoferta' : (role === 'incoming' ? 'Te ofrece' : 'Ofreces')}</div>
+                <div class="ut-offer-side-name">${shownCard ? `${escapeHtml(cleanPlayerName(shownCard.name))}${shownCard.isSpecial ? ' ✨' : ''}` : 'Solo monedas'}</div>
+                ${shownCoins > 0 ? `<div class="ut-offer-coins-pill">${coinIcon} ${shownCoins.toLocaleString('es-ES')}</div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          ${actionsHtml}
+        </div>
+      `;
+    }
+
+    function renderUltimateMarketContent() {
+      const subView = simulationState.marketSubView || 'buy';
+      const pendingBadgeCount = countPendingTradeActions();
+      const pendingBadge = pendingBadgeCount > 0 ? `<span class="ut-badge-count">${pendingBadgeCount}</span>` : '';
+
+      const tabsHtml = `
+        <div class="ut-market-tabs" role="tablist">
+          <button type="button" class="ut-market-tab ${subView === 'buy' ? 'active' : ''}" data-market-sub="buy">Compras</button>
+          <button type="button" class="ut-market-tab ${subView === 'trades' ? 'active' : ''}" data-market-sub="trades">Intercambios ${pendingBadge}</button>
+        </div>
+      `;
+
+      let bodyHtml = '';
+
+      if (subView === 'buy') {
+        ensureDailyMarketTimer();
+        const countdown = getMadridCountdownInfo().formatted;
+        const dailyCards = (clubState.dailyMarketIds || []).map(id => cardById(id)).filter(Boolean);
+
+        const cardsHtml = dailyCards.length ? dailyCards.map(card => {
+          const owned = clubState.ownedIds.has(card.id);
+          const canBuy = !owned && Number(clubState.profile?.coins || 0) >= card.price;
+          const pricePlain = Number(card.price || 0).toLocaleString('es-ES');
+          const priceHtml = `${pricePlain} <img src="images/moneda.png" alt="🪙" class="ut-coin-img">`;
+          const tier = card.overall >= 75 ? 'gold' : card.overall >= 65 ? 'silver' : 'bronze';
+          const tierLabel = tier === 'gold' ? 'Oro' : tier === 'silver' ? 'Plata' : 'Bronce';
+
+          return `
+            <article class="ut-daily-card tier-${tier}" data-ut-card="${card.id}">
+              <span class="ut-daily-tier-tag">${tierLabel}</span>
+              <img src="${cardImage(card)}" alt="${escapeHtml(card.name)}">
+              ${owned
+                ? '<button type="button" disabled>En tu club</button>'
+                : `<button type="button" class="${canBuy ? 'ut-primary' : ''}" data-ut-buy="${card.id}" ${canBuy ? '' : 'disabled'}>${priceHtml}</button>`}
+            </article>
+          `;
+        }).join('') : '<div class="ut-empty">Cargando el mercado diario...</div>';
+
+        bodyHtml = `
+          <div class="ut-title-row" style="flex-wrap:wrap; align-items:center;">
+            <div>
+              <h2>Compras del día</h2>
+              <p>Estas son las 4 cartas disponibles para comprar hoy.</p>
+            </div>
+            <div class="ut-daily-timer">⏱ Se actualiza en <strong id="ut-daily-countdown">${countdown}</strong></div>
+          </div>
+          <div class="ut-daily-grid">${cardsHtml}</div>
+        `;
+      } else {
+        const tradeTab = simulationState.tradeSubView || 'explore';
+        const hub = clubState.tradeHub || { listings: [], my_listings: [], incoming_offers: [], outgoing_offers: [] };
+        const myListings = hub.my_listings || [];
+        const marketListings = hub.listings || [];
+        const incoming = hub.incoming_offers || [];
+        const outgoing = hub.outgoing_offers || [];
+
+        let tradeBody = '';
+
+        if (tradeTab === 'explore') {
+          const cardsHtml = marketListings.length ? marketListings.map(item => {
+            const card = cardById(item.card_id);
+            if (!card) return '';
+            const iAlreadyOwn = clubState.ownedIds.has(card.id);
+            const btnDisabled = iAlreadyOwn || item.has_my_open_offer;
+            const btnLabel = iAlreadyOwn ? 'Ya la tienes' : (item.has_my_open_offer ? 'Oferta enviada' : 'Negociar');
+            return `
+              <div class="ut-trade-card">
+                <div class="ut-trade-card-head">
+                  <strong>${escapeHtml(item.seller_name)}</strong>
+                  <span>⏱ ${formatTimeRemaining(item.expires_at)}</span>
+                </div>
+                <img class="ut-trade-card-img" src="${cardImage(card)}" alt="${escapeHtml(card.name)}" data-ut-card="${card.id}">
+                <div class="ut-trade-card-meta">
+                  <span>Valor mercado</span>
+                  <strong>${Number(card.price || 0).toLocaleString('es-ES')} <img src="images/moneda.png" alt="🪙" class="ut-coin-img"></strong>
+                </div>
+                <button type="button" class="${btnDisabled ? 'sim-action-button' : 'ut-primary sim-action-button'}" data-trade-offer="${item.id}" ${btnDisabled ? 'disabled' : ''}>${btnLabel}</button>
+              </div>
+            `;
+          }).join('') : '<div class="ut-empty">No hay cartas de otros usuarios en intercambio ahora mismo.</div>';
+
+          tradeBody = `<div class="ut-trade-grid">${cardsHtml}</div>`;
+        } else {
+          const myListingsHtml = myListings.length ? `
+            <div class="ut-trade-grid">
+              ${myListings.map(item => {
+                const card = cardById(item.card_id);
+                if (!card) return '';
+                return `
+                  <div class="ut-trade-card">
+                    <div class="ut-trade-card-head">
+                      <strong>Tu publicación</strong>
+                      <span>⏱ ${formatTimeRemaining(item.expires_at)}</span>
+                    </div>
+                    <img class="ut-trade-card-img" src="${cardImage(card)}" alt="${escapeHtml(card.name)}" data-ut-card="${card.id}">
+                    <div class="ut-trade-card-meta">
+                      <span>Ofertas activas</span>
+                      <strong>${item.open_offers_count || 0}</strong>
+                    </div>
+                    <button type="button" class="sim-action-button" data-trade-cancel-listing="${item.id}">Retirar carta</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div class="ut-empty">No tienes ninguna carta publicada. Pulsa "+ Plantear intercambio" para poner una.</div>';
+
+          const incomingHtml = incoming.length
+            ? `<div class="ut-offer-list">${incoming.map(o => renderOfferRowHtml(o, 'incoming')).join('')}</div>`
+            : '<div class="ut-empty">Aún no has recibido ofertas por tus cartas.</div>';
+
+          const outgoingHtml = outgoing.length
+            ? `<div class="ut-offer-list">${outgoing.map(o => renderOfferRowHtml(o, 'outgoing')).join('')}</div>`
+            : '<div class="ut-empty">No has enviado ninguna oferta todavía.</div>';
+
+          const incomingFinished = incoming.filter(o => !o.status.startsWith('pending')).length;
+          const outgoingFinished = outgoing.filter(o => !o.status.startsWith('pending')).length;
+
+          tradeBody = `
+            <div class="ut-trade-section-title" style="justify-content:space-between;">
+              <span>Ofertas recibidas (${incoming.filter(o => o.status === 'pending_seller').length} pendientes)</span>
+              ${incomingFinished > 0 ? `<button type="button" class="sim-action-button" style="padding:4px 10px; font-size:11px;" data-trade-clear="incoming">Limpiar historial (${incomingFinished})</button>` : ''}
+            </div>
+            ${incomingHtml}
+
+            <div class="ut-trade-section-title" style="justify-content:space-between;">
+              <span>Mis ofertas enviadas y contraofertas (${outgoing.filter(o => o.status === 'pending_buyer').length} por responder)</span>
+              ${outgoingFinished > 0 ? `<button type="button" class="sim-action-button" style="padding:4px 10px; font-size:11px;" data-trade-clear="outgoing">Limpiar historial (${outgoingFinished})</button>` : ''}
+            </div>
+            ${outgoingHtml}
+
+            <div class="ut-trade-section-title">Mis publicaciones activas (${myListings.length}/3)</div>
+            ${myListingsHtml}
+          `;
+        }
+
+        bodyHtml = `
+          <div class="ut-trade-bar">
+            <div class="ut-trade-subtabs">
+              <button type="button" class="ut-trade-subtab ${tradeTab === 'explore' ? 'active' : ''}" data-trade-sub="explore">Negociar (${marketListings.length})</button>
+              <button type="button" class="ut-trade-subtab ${tradeTab === 'my' ? 'active' : ''}" data-trade-sub="my">Mis negociaciones ${pendingBadge}</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="sim-action-button" id="ut-trade-refresh" title="Actualizar ofertas">🔄</button>
+              <button type="button" class="ut-primary sim-action-button" id="ut-trade-create">+ Plantear intercambio</button>
+            </div>
+          </div>
+          ${tradeBody}
+        `;
+      }
+
+      return `
+        <div class="ut-market-wrap">
+          ${tabsHtml}
+          ${bodyHtml}
+          <button type="button" class="ut-events-fab" id="ut-open-events">✨ Eventos especiales</button>
+        </div>
+      `;
+    }
+
+    function bindUltimateMarketEvents(root) {
+      root.querySelectorAll('[data-market-sub]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          simulationState.marketSubView = btn.dataset.marketSub;
+          if (simulationState.marketSubView === 'trades') await loadTradeHub();
+          else await loadDailyMarket();
+          renderSimulationScreen();
+        });
+      root.querySelectorAll('[data-trade-clear]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const { error } = await supabaseClient.rpc('clear_trade_offers', { p_scope: btn.dataset.tradeClear });
+          if (error) { alert(error.message); btn.disabled = false; return; }
+          await loadTradeHub();
+          renderSimulationScreen();
+        });
+      });
+
+      root.querySelectorAll('[data-trade-dismiss]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const { error } = await supabaseClient.rpc('clear_trade_offers', { p_offer_id: btn.dataset.tradeDismiss });
+          if (error) { alert(error.message); btn.disabled = false; return; }
+          await loadTradeHub();
+          renderSimulationScreen();
+        });
+      });
+    });
+
+      root.querySelectorAll('[data-trade-sub]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          simulationState.tradeSubView = btn.dataset.tradeSub;
+          await loadTradeHub();
+          renderSimulationScreen();
+        });
+      });
+
+      root.querySelector('#ut-trade-refresh')?.addEventListener('click', async () => {
+        await loadTradeHub();
+        renderSimulationScreen();
+      });
+
+      root.querySelector('#ut-trade-create')?.addEventListener('click', openCreateListingModal);
+
+      root.querySelectorAll('[data-trade-offer]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const listing = (clubState.tradeHub?.listings || []).find(l => l.id === btn.dataset.tradeOffer);
+          if (listing) openMakeOfferModal(listing);
+        });
+      });
+
+      root.querySelectorAll('[data-trade-cancel-listing]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!window.confirm('¿Seguro que quieres retirar esta carta del mercado de intercambios?')) return;
+          const { error } = await supabaseClient.rpc('cancel_trade_listing', { p_listing_id: btn.dataset.tradeCancelListing });
+          if (error) { alert(error.message); return; }
+          await loadTradeHub();
+          renderSimulationScreen();
+        });
+      });
+
+      root.querySelectorAll('[data-trade-accept]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!window.confirm('¿Confirmas este intercambio? Las cartas y monedas se transferirán al instante.')) return;
+          btn.disabled = true;
+          const { error } = await supabaseClient.rpc('accept_trade_offer', { p_offer_id: btn.dataset.tradeAccept });
+          if (error) { alert(error.message); btn.disabled = false; return; }
+          await loadClubData();
+          renderSimulationScreen();
+        });
+      });
+
+      root.querySelectorAll('[data-trade-counter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const offer = (clubState.tradeHub?.incoming_offers || []).find(o => o.id === btn.dataset.tradeCounter);
+          if (offer) openCounterOfferModal(offer);
+        });
+      });
+
+      root.querySelectorAll('[data-trade-decline]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!window.confirm('¿Seguro que quieres cancelar esta negociación?')) return;
+          const { error } = await supabaseClient.rpc('decline_trade_offer', { p_offer_id: btn.dataset.tradeDecline });
+          if (error) { alert(error.message); return; }
+          await loadTradeHub();
+          renderSimulationScreen();
+        });
+      });
+    }
+
     function renderUltimatePerformanceContent(owned) {
       const tab = simulationState.perfTab || 'stats';
       const defaultSort = simulationState.perfDefaultSort || 'overallDesc';
@@ -6657,17 +7520,7 @@
       let content = '';
 
       if (simulationState.clubView === 'market') {
-        content = `
-          <div class="ut-market-wrap">
-            <div class="ut-title-row"><div><h2>Mercado</h2><p>Explora tres cartas con las flechas.</p></div></div>
-            <div class="ut-market-carousel">
-              <button type="button" class="ut-market-arrow" id="ut-market-prev" aria-label="Cartas anteriores">‹</button>
-              <div class="ut-market-window"><div class="ut-market-track">${market}</div></div>
-              <button type="button" class="ut-market-arrow" id="ut-market-next" aria-label="Cartas siguientes">›</button>
-            </div>
-            <button type="button" class="ut-events-fab" id="ut-open-events">✨ Eventos especiales</button>
-          </div>
-        `;
+        content = renderUltimateMarketContent();
       } else if (simulationState.clubView === 'events') {
         const evIdx = simulationState.specialEventIndex || 0;
         const eventsMeta = [
@@ -6847,6 +7700,10 @@
 
       root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}${content}<div class="ut-error">${escapeHtml(clubState.error)}</div></div>`;
       bindUltimateCommon(root);
+
+      if (simulationState.clubView === 'market') {
+        bindUltimateMarketEvents(root);
+      }
 
       root.querySelector('#ut-market-prev')?.addEventListener('click', () => {
         simulationState.marketIndex = (simulationState.marketIndex - 1 + regularCatalog.length) % regularCatalog.length;
