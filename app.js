@@ -2353,6 +2353,136 @@
       .ut-trade-hint { font-size:11px; color:#9cbab3; }
       .ut-trade-hint.warn { color:#ffb454; font-weight:700; }
       @media (max-width:860px) { .ut-daily-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .ut-offer-body { grid-template-columns:1fr; } }
+      .sim-reward-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; font-weight:700; color:#dfeaff; }
+      .sim-reward-toggle { padding:4px 10px; border-radius:999px; background:#132628; border:1px solid #37605c; color:#d9ff8d; font-size:11px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all .15s ease; }
+      .sim-reward-toggle:hover { border-color:#d9ff8d; background:#193436; }
+      .sim-reward-breakdown { margin-top:10px; padding:12px 14px; border-radius:10px; background:#0c181a; border:1px solid #315c59; max-width:440px; display:grid; gap:6px; font-size:12px; }
+      .sim-reward-breakdown[hidden] { display:none; }
+      .sim-reward-line { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#c0d4d0; }
+      .sim-reward-line .val { font-weight:800; font-variant-numeric:tabular-nums; }
+      .sim-reward-line .val.pos { color:#46d39a; }
+      .sim-reward-line .val.neg { color:#ff8b7b; }
+      .sim-reward-line .val.mult { color:#d9ff8d; }
+      .sim-reward-line.total { margin-top:4px; padding-top:8px; border-top:1px solid #285050; color:#fff; font-size:13px; font-weight:900; }
+       /* === UNIFICACIÓN ESTÉTICA ULTIMATE CLUB (VERDE OSCURO + LIMA) === */
+      .sim-config label { color:#9cbab3; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+      .sim-config select,
+      .ut-shell select,
+      .sim-shell select {
+        background:#122526 !important;
+        border:1px solid #315c59 !important;
+        color:#f4f7fb !important;
+        border-radius:10px;
+        padding:9px 12px;
+        font-size:13px;
+        font-weight:700;
+        outline:none;
+        cursor:pointer;
+        transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      }
+      .sim-config select:hover,
+      .ut-shell select:hover,
+      .sim-shell select:hover,
+      .sim-config select:focus,
+      .ut-shell select:focus,
+      .sim-shell select:focus {
+        border-color:#d9ff8d !important;
+        background:#162e30 !important;
+        box-shadow:0 0 0 2px rgba(217,255,141,.14);
+      }
+      .ut-shell select option,
+      .sim-shell select option {
+        background:#102021;
+        color:#f4f7fb;
+      }
+
+      .sim-action-button,
+      .ut-auth button:not(.ut-primary) {
+        background:#122526 !important;
+        border:1px solid #315c59 !important;
+        color:#e2f1ee !important;
+        border-radius:10px;
+        padding:9px 14px;
+        font-size:12px;
+        font-weight:800;
+        cursor:pointer;
+        transition:border-color .15s ease, background .15s ease, color .15s ease, transform .12s ease;
+      }
+      .sim-action-button:hover:not(:disabled),
+      .ut-auth button:not(.ut-primary):hover:not(:disabled) {
+        border-color:#d9ff8d !important;
+        background:#183335 !important;
+        color:#d9ff8d !important;
+        transform:translateY(-1px);
+      }
+      .sim-action-button:disabled {
+        opacity:.5;
+        cursor:not-allowed;
+        transform:none;
+      }
+      .sim-action-button.primary {
+        background:#d9ff8d !important;
+        border-color:#d9ff8d !important;
+        color:#102021 !important;
+      }
+      .sim-action-button.primary:hover:not(:disabled) {
+        background:#e6ffb3 !important;
+        color:#102021 !important;
+      }
+
+      .sim-pill {
+        background:#132628 !important;
+        border:1px solid #315c59 !important;
+        color:#c0d4d0 !important;
+      }
+      .sim-boxscore-team {
+        background:#0c181a !important;
+        border-color:#315c59 !important;
+      }
+      .sim-boxscore-team + .sim-boxscore-team {
+        border-top-color:#37605c !important;
+      }
+      .sim-boxscore th { color:#9cbab3 !important; }
+      .sim-boxscore th, .sim-boxscore td { border-bottom-color:#1e3b3a !important; }
+      .sim-result-player {
+        background:#132628 !important;
+        border-color:#315c59 !important;
+      }
+      .sim-result-player.winner {
+        background:#173133 !important;
+        border-color:#d9ff8d !important;
+      }
+      /* 1. Botones principales iluminados (Iniciar partido, Guardar, Publicar...) */
+      .sim-action-button.ut-primary,
+      .sim-action-button.primary {
+        background:#d9ff8d !important;
+        border-color:#d9ff8d !important;
+        color:#102021 !important;
+      }
+      .sim-action-button.ut-primary:hover:not(:disabled),
+      .sim-action-button.primary:hover:not(:disabled) {
+        background:#e6ffb3 !important;
+        border-color:#e6ffb3 !important;
+        color:#102021 !important;
+      }
+
+      /* 2. Velocidad x2 en el Play-by-Play */
+      .sim-action-button.speed-x2 {
+        background:rgba(217,255,141,.22) !important;
+        border-color:#9ec95b !important;
+        color:#d9ff8d !important;
+      }
+
+      /* 3. Recuadro iluminado del equipo ganador en el Box Score final */
+      .sim-boxscore-team.winner {
+        border:1.5px solid #46d39a !important;
+        background:linear-gradient(135deg, rgba(70,211,154,.24), #0c181a 60%) !important;
+        box-shadow:0 0 20px rgba(70,211,154,.18), inset 0 0 0 1px rgba(70,211,154,.28) !important;
+      }
+      .sim-boxscore-team.loser {
+        border-color:rgba(255,116,104,.55) !important;
+        background:linear-gradient(135deg, rgba(255,116,104,.12), #0c181a 60%) !important;
+      }
     `;
 
     if (!document.getElementById('sim-style-root')) {
@@ -5430,26 +5560,116 @@
         }, SIMULATION_RESULT_DELAY_MS);
       }
     }
+    
+    function calculateMatchReward() {
+      const won = simulationState.winner === 'A';
+      const isMeterMode = simulationState.settings?.shotMode === 'meter';
+      const scoreA = Number(simulationState.score?.A || 0);
+      const scoreB = Number(simulationState.score?.B || 0);
+      const diff = scoreA - scoreB;
+
+      const teamA = simulationState.teams?.A || [];
+      const teamB = simulationState.teams?.B || [];
+
+      // 1. Media del equipo rival
+      const oppOveralls = teamB.map(name => Number(cardById(norm(name))?.overall || 70));
+      const avgOppOvr = oppOveralls.length
+        ? oppOveralls.reduce((sum, val) => sum + val, 0) / oppOveralls.length
+        : 70;
+
+      // 2. Resultado escalado por la media del rival
+      const BASE_COINS = 350;
+      const resultVsOpp = won
+        ? Math.round(clamp(30 + (avgOppOvr - 68) * 9, 10, 140))
+        : Math.round(clamp(-180 + (avgOppOvr - 68) * 9, -240, -80));
+
+      // 3. Puntos anotados y diferencia en el marcador
+      const scoreDelta = (scoreA * 2) + (diff * 6);
+
+      // 4. Estadísticas acumuladas del Box Score de tu equipo (Equipo A)
+      const totalsA = teamA.reduce((acc, player) => {
+        const s = getBoxScoreEntry('A', player) || {};
+        acc.fgm += s.fgm || 0;
+        acc.fga += s.fga || 0;
+        acc.tpm += s.tpm || 0;
+        acc.tpa += s.tpa || 0;
+        acc.ast += s.ast || 0;
+        acc.reb += s.reb || ((s.oreb || 0) + (s.dreb || 0));
+        acc.stl += s.stl || 0;
+        acc.blk += s.blk || 0;
+        acc.tov += s.tov || 0;
+        return acc;
+      }, { fgm: 0, fga: 0, tpm: 0, tpa: 0, ast: 0, reb: 0, stl: 0, blk: 0, tov: 0 });
+
+      const fg2m = Math.max(0, totalsA.fgm - totalsA.tpm);
+      const fg2a = Math.max(0, totalsA.fga - totalsA.tpa);
+      const fg2Miss = Math.max(0, fg2a - fg2m);
+      const tpMiss = Math.max(0, totalsA.tpa - totalsA.tpm);
+
+      const twoPtDelta = (fg2m * 5) - (fg2Miss * 7);
+      const threePtDelta = (totalsA.tpm * 10) - (tpMiss * 6);
+      const playmakingDelta = (totalsA.ast * 6) + (totalsA.reb * 3);
+      const defenseDelta = ((totalsA.stl + totalsA.blk) * 8) - (totalsA.tov * 10);
+
+      // 5. MVP del partido (mismo criterio que el Box Score)
+      const allPlayers = [...teamA.map(p => ['A', p]), ...teamB.map(p => ['B', p])];
+      const mvp = allPlayers.reduce((best, [team, player]) => {
+        const s = getBoxScoreEntry(team, player) || {};
+        const reb = s.reb || ((s.oreb || 0) + (s.dreb || 0));
+        const rating = (s.pts || 0) + reb + (s.ast || 0) + (s.stl || 0) + (s.blk || 0) - (s.tov || 0);
+        const pts = s.pts || 0;
+        if (!best || rating > best.rating || (rating === best.rating && pts > best.pts)) {
+          return { team, player, rating, pts };
+        }
+        return best;
+      }, null);
+
+      const mvpIsMine = mvp?.team === 'A';
+      const mvpDelta = mvp ? (mvpIsMine ? 30 : -25) : 0;
+
+      // 6. Subtotal, mínimo garantizado y multiplicador Barra de tiro
+      const rawSubtotal = BASE_COINS + resultVsOpp + scoreDelta + twoPtDelta + threePtDelta + playmakingDelta + defenseDelta + mvpDelta;
+      const subtotal = Math.max(25, rawSubtotal);
+      const multiplier = isMeterMode ? 2 : 1;
+      const total = subtotal * multiplier;
+
+      const lines = [
+        { label: 'Base del partido', amount: BASE_COINS, kind: 'base' },
+        { label: won ? 'Victoria vs rival' : 'Derrota vs rival', amount: resultVsOpp },
+        { label: 'Marcador', amount: scoreDelta },
+        { label: 'Tiros de 2', amount: twoPtDelta },
+        { label: 'Triples', amount: threePtDelta },
+        { label: 'Asistencias y rebotes', amount: playmakingDelta },
+        { label: 'Defensa y pérdidas', amount: defenseDelta }
+      ];
+
+      if (mvp) {
+        lines.push({
+          label: mvpIsMine ? 'MVP (Tu equipo)' : 'MVP (Rival)',
+          amount: mvpDelta
+        });
+      }
+
+      if (rawSubtotal < 25) {
+        lines.push({ label: 'Mínimo garantizado', amount: 25 - rawSubtotal });
+      }
+
+      return { won, isMeterMode, multiplier, subtotal, total, avgOppOvr, lines };
+    }
 
     async function applyMatchReward() {
       if (simulationState.rewardApplied || !clubState.profile || !simulationState.winner) return;
       simulationState.rewardApplied = true;
 
-      const won = simulationState.winner === 'A';
-      const is21 = Number(simulationState.settings?.winScore) === 21;
-      const isMeterMode = simulationState.settings?.shotMode === 'meter';
-      const multiplier = isMeterMode ? 2 : 1;
+      const reward = calculateMatchReward();
+      const won = reward.won;
+      const totalReward = reward.total;
 
-      const baseReward = won ? (is21 ? 500 : 300) : (is21 ? 100 : 50);
-      const totalReward = baseReward * multiplier;
-
-      // 1. Calculamos ya el nuevo saldo y récord exacto que debe tener el perfil
       const prevCoins = Number(clubState.profile.coins || 0);
       const targetCoins = prevCoins + totalReward;
       const targetWins = Number(clubState.profile.wins || 0) + (won ? 1 : 0);
       const targetLosses = Number(clubState.profile.losses || 0) + (won ? 0 : 1);
 
-      // Actualizamos al instante en memoria para que al volver al lobby ya se vea reflejado
       clubState.profile.coins = targetCoins;
       clubState.profile.wins = targetWins;
       clubState.profile.losses = targetLosses;
@@ -5457,21 +5677,12 @@
       if (supabaseClient && clubState.session) {
         const userId = clubState.session.user.id;
 
-        // 2. Llamamos al RPC con la recompensa base (para que no salte ningún límite de >500 en SQL)
+        // Mantenemos el RPC con tope seguro y luego fijamos el saldo exacto en profiles
         await supabaseClient.rpc('record_match_result', {
           did_win: won,
-          reward_coins: baseReward
-        });
+          reward_coins: Math.min(500, totalReward)
+        }).catch(() => {});
 
-        // 3. Si jugamos con Barra de tiro (x2), enviamos una segunda llamada con el bonus extra
-        if (isMeterMode) {
-          await supabaseClient.rpc('record_match_result', {
-            did_win: false, // false para no sumar 2 victorias, o actualizamos directo abajo
-            reward_coins: baseReward
-          }).catch(() => {});
-        }
-
-        // 4. Forzamos la actualización directa en la tabla 'profiles' con el saldo y récord exactos
         await supabaseClient
           .from('profiles')
           .update({
@@ -5481,9 +5692,8 @@
           })
           .eq('id', userId);
 
-        // 5. Recargamos datos pero garantizando que si el RPC limitó las monedas, prevalezca targetCoins
         await loadClubData();
-        if (clubState.profile && Number(clubState.profile.coins || 0) < targetCoins) {
+        if (clubState.profile && Number(clubState.profile.coins || 0) !== targetCoins) {
           clubState.profile.coins = targetCoins;
           clubState.profile.wins = targetWins;
           clubState.profile.losses = targetLosses;
@@ -7867,7 +8077,16 @@
 
     function refreshOpponentPreview() {
       const format = SIMULATION_FORMAT_OPTIONS.find(option => option.value === simulationState.settings.format);
-      simulationState.previewTeamB = shuffleArray(SIMULATION_POOL).slice(0, format?.playersPerTeam || 3);
+      const playersPerTeam = format?.playersPerTeam || 3;
+      const myBaseNames = new Set(
+        (simulationState.selectedTeamA || [])
+          .map(cardId => norm(cleanPlayerName(cardById(cardId)?.name || cardId)))
+          .filter(Boolean)
+      );
+      const availableOpponents = SIMULATION_POOL.filter(
+        name => !myBaseNames.has(norm(cleanPlayerName(name)))
+      );
+      simulationState.previewTeamB = shuffleArray(availableOpponents).slice(0, playersPerTeam);
     }
 
     function renderUltimatePlayLobby(root) {
@@ -7893,7 +8112,15 @@
       simulationState.selectedTeamA = selectedIds.slice(0, playersPerTeam);
       simulationState.selectionFormat = fmtKey;
       const enoughCards = owned.length >= playersPerTeam && selectedIds.length === playersPerTeam;
-      if (!simulationState.previewTeamB.length) refreshOpponentPreview();
+      const myBaseNames = new Set(
+        simulationState.selectedTeamA
+          .map(cardId => norm(cleanPlayerName(cardById(cardId)?.name || cardId)))
+          .filter(Boolean)
+      );
+      const hasConflict = simulationState.previewTeamB.some(
+        name => myBaseNames.has(norm(cleanPlayerName(name)))
+      );
+      if (!simulationState.previewTeamB.length || hasConflict) refreshOpponentPreview();
       const previewTeamB = simulationState.previewTeamB.map(name => cardById(norm(name)) || { name }).map(card => `<article class="ut-play-card"><img src="${cardImage(card)}" alt="CPU ${escapeHtml(card.name)}"><div class="ut-play-meta">${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>`).join('');
       const previewTeamA = simulationState.selectedTeamA.map((cardId, slotIndex) => { const card = cardById(cardId); return card ? `<article class="ut-play-card selected" data-ut-swap-slot="${slotIndex}"><img src="${cardImage(card)}" alt="${escapeHtml(cleanPlayerName(card.name))}"><div class="ut-play-meta">Cambiar por · ${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>` : ''; }).join('');
       root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}<div class="ut-title-row"><div><h2>Jugar</h2><p>Selecciona ${playersPerTeam} titulares. Pulsa una carta para cambiarla por otra de tu club.</p></div></div><div class="sim-config"><label for="sim-format-select">Formato<select id="sim-format-select">${SIMULATION_FORMAT_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.format === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-win-select">Victoria<select id="sim-win-select">${SIMULATION_WIN_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.winScore === option.score ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-shotmode-select">Mecánica de tiro<select id="sim-shotmode-select">${SIMULATION_SHOT_MODE_OPTIONS.map(option => `<option value="${option.value}" ${(simulationState.settings.shotMode || 'classic') === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></div><div class="ut-match-preview"><div><div class="ut-side-label">TU EQUIPO · ${simulationState.selectedTeamA.length}/${playersPerTeam}</div><div class="ut-match-team">${previewTeamA || '<div class="ut-empty">Sin cartas</div>'}</div></div><span class="ut-vs">VS</span><div><div class="ut-side-label">RIVAL <button type="button" class="ut-dice" id="ut-reroll" aria-label="Cambiar rival" title="Cambiar rival">⚄</button></div><div class="ut-match-team">${previewTeamB}</div></div></div><div class="ut-actions sim-actions"><button type="button" class="ut-primary sim-action-button" id="sim-start-btn" ${enoughCards ? '' : 'disabled'}>Iniciar partido</button><button type="button" class="sim-action-button" data-ut-view="market">Ir al mercado</button></div>${enoughCards ? '' : `<div class="ut-error">Selecciona suficientes cartas para el formato ${format?.label || ''}, o consigue más en el Mercado.</div>`}<button type="button" class="ut-perf-fab" id="ut-open-perf">📊 Rendimiento</button></div>`;
@@ -8176,15 +8403,17 @@
             if (simulationState.phase === 'lobby') renderSimulationScreen();
           });
         }
-        const is21 = Number(simulationState.settings?.winScore) === 21;
-        const isMeterMode = simulationState.settings?.shotMode === 'meter';
-        const coinMultiplier = isMeterMode ? 2 : 1;
-        const bonusTag = isMeterMode ? ' <span style="color:#d9ff8d;">(Bonus x2 Barra de tiro)</span>' : '';
-
-        const winCoins = (is21 ? 500 : 300) * coinMultiplier;
-        const lossCoins = (is21 ? 100 : 50) * coinMultiplier;
+        const rewardData = calculateMatchReward();
         const winner = simulationState.winner === 'A' ? 'Equipo A' : 'Equipo B';
-        const reward = simulationState.winner === 'A' ? winCoins : lossCoins;
+        const coinIcon = `<img src="images/moneda.png" alt="🪙" class="ut-coin-img">`;
+        const breakdownLinesHtml = rewardData.lines.map(item => {
+          const sign = item.kind === 'base' ? '' : (item.amount > 0 ? '+' : '');
+          const cls = item.kind === 'base' ? '' : (item.amount > 0 ? 'pos' : (item.amount < 0 ? 'neg' : ''));
+          return `<div class="sim-reward-line"><span>${escapeHtml(item.label)}</span><span class="val ${cls}">${sign}${item.amount}</span></div>`;
+        }).join('');
+        const multiplierLineHtml = rewardData.isMeterMode
+          ? `<div class="sim-reward-line"><span>Multiplicador Barra de tiro</span><span class="val mult">×2</span></div>`
+          : '';
         const winnerPlayers = simulationState.teams[simulationState.winner] || [];
         const loserPlayers = simulationState.winner === 'A' ? simulationState.teams.B : simulationState.teams.A;
         const mvp = [...simulationState.teams.A.map(player => ['A', player]), ...simulationState.teams.B.map(player => ['B', player])].reduce((best, [team, player]) => {
@@ -8226,7 +8455,18 @@
               <div class="sim-result-card">
                 <h2>¡${winner} ha ganado el partido!</h2>
                 <div class="sim-score" style="font-size:22px; margin-top:10px;">Equipo A ${simulationState.score.A} - ${simulationState.score.B} Equipo B</div>
-                <div class="sim-mvp">${simulationState.winner === 'A' ? `¡Victoria! +${winCoins} monedas añadidas a tu club.${bonusTag}` : `Derrota: +${lossCoins} monedas.${bonusTag}`}</div>
+               <div class="sim-reward-row">
+                  <span>${rewardData.won ? '¡Victoria!' : 'Derrota:'} <strong style="color:#d9ff8d">+${rewardData.total.toLocaleString('es-ES')}</strong> ${coinIcon} monedas añadidas a tu club.${rewardData.isMeterMode ? ' <span style="color:#d9ff8d;">(×2 Barra de tiro)</span>' : ''}</span>
+                  <button type="button" class="sim-reward-toggle" id="sim-reward-toggle" aria-expanded="false">Ver desglose ▾</button>
+                </div>
+                <div class="sim-reward-breakdown" id="sim-reward-breakdown" hidden>
+                  ${breakdownLinesHtml}
+                  ${multiplierLineHtml}
+                  <div class="sim-reward-line total">
+                    <span>Total obtenido</span>
+                    <span class="val mult">+${rewardData.total.toLocaleString('es-ES')} ${coinIcon}</span>
+                  </div>
+                </div>
                 <div class="sim-mvp">MVP: ${mvp ? `${cleanPlayerName(mvp.player)} (${mvp.rating} VAL)` : 'Sin datos'}</div>
               </div>
               <div class="sim-finish-grid">
@@ -8311,6 +8551,14 @@
           } else {
             renderSimulationScreen();
           }
+        });
+        document.getElementById('sim-reward-toggle')?.addEventListener('click', event => {
+          const box = document.getElementById('sim-reward-breakdown');
+          if (!box) return;
+          const opening = box.hidden;
+          box.hidden = !opening;
+          event.currentTarget.setAttribute('aria-expanded', String(opening));
+          event.currentTarget.textContent = opening ? 'Ocultar desglose ▴' : 'Ver desglose ▾';
         });
         return;
       }
