@@ -2284,10 +2284,13 @@
       .ut-attr-pill.high { background:rgba(217,255,141,.16); color:#d9ff8d; border:1px solid rgba(217,255,141,.35); }
       .ut-attr-pill.mid { background:rgba(255,180,84,.16); color:#ffb454; border:1px solid rgba(255,180,84,.35); }
       .ut-attr-pill.low { background:rgba(255,123,114,.14); color:#ff8b7b; border:1px solid rgba(255,123,114,.3); }
-      .ut-market-tabs { display:grid; grid-template-columns:repeat(2, minmax(145px, 200px)); gap:4px; width:fit-content; margin:0 auto 18px; padding:4px; background:#0c181a; border:1px solid #315c59; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.35); }
-      .ut-market-tab { padding:9px 18px; border-radius:999px; background:transparent; border:0; color:#9cbab3; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; transition:all .16s ease; display:inline-flex; align-items:center; justify-content:center; gap:6px; }
-      .ut-market-tab:hover { color:#fff; }
-      .ut-market-tab.active { background:#d9ff8d; color:#102021; box-shadow:0 4px 12px rgba(217,255,141,.28); }
+      .ut-market-tabs { display:flex; align-items:flex-end; gap:26px; margin:0 0 20px; padding:0 4px; border-bottom:1.5px solid #244745; }
+      .ut-market-tab { position:relative; padding:10px 6px 12px; background:transparent !important; border:0 !important; border-radius:8px 8px 0 0; box-shadow:none !important; color:#7f9e99; font-size:14px; font-weight:900; text-transform:uppercase; letter-spacing:.08em; cursor:pointer; transition:color .16s ease, background .16s ease; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+      .ut-market-tab::after { content:''; position:absolute; left:0; right:0; bottom:-1.5px; height:3px; border-radius:3px 3px 0 0; background:transparent; transition:background .18s ease, box-shadow .18s ease, transform .18s ease; transform:scaleX(.6); }
+      .ut-market-tab:hover { color:#e2f1ee; }
+      .ut-market-tab:hover::after { background:rgba(217,255,141,.35); transform:scaleX(1); }
+      .ut-market-tab.active { color:#d9ff8d; background:linear-gradient(180deg, transparent 35%, rgba(217,255,141,.09) 100%) !important; }
+      .ut-market-tab.active::after { background:#d9ff8d; box-shadow:0 0 12px rgba(217,255,141,.65); transform:scaleX(1); }
       .ut-badge-count { display:inline-flex; align-items:center; justify-content:center; min-width:18px; height:18px; padding:0 5px; border-radius:999px; background:#ff6b6b; color:#fff; font-size:10px; font-weight:900; }
       .ut-daily-timer { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; background:#0c181a; border:1px solid #315c59; color:#c0d4d0; font-size:12px; font-weight:700; white-space:nowrap; }
       .ut-daily-timer strong { color:#d9ff8d; font-variant-numeric:tabular-nums; }
@@ -2483,6 +2486,58 @@
         border-color:rgba(255,116,104,.55) !important;
         background:linear-gradient(135deg, rgba(255,116,104,.12), #0c181a 60%) !important;
       }
+      /* === MODO TORNEOS === */
+     .ut-play-mode-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-bottom:20px; }
+      .ut-play-mode-card { position:relative; text-align:left; padding:14px 16px; border-radius:12px; background:#0d1c1e; border:1.5px solid #284c4a; border-left:4px solid #315c59; color:#c0d4d0; cursor:pointer; transition:all .16s ease; display:flex; flex-direction:column; gap:3px; }
+      .ut-play-mode-card:hover { border-color:#4c7c77; background:#122526; color:#fff; }
+      .ut-play-mode-card.active { background:linear-gradient(135deg, rgba(217,255,141,.13), #102021 70%); border-color:#d9ff8d; border-left:4px solid #d9ff8d; box-shadow:0 8px 24px rgba(217,255,141,.12); }
+      .ut-play-mode-card strong { font-size:15px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; color:#e2f1ee; }
+      .ut-play-mode-card.active strong { color:#d9ff8d; }
+      .ut-play-mode-card span { font-size:12px; color:#8faeaa; }
+      .ut-tourney-step-bonus { font-size:10px; font-weight:800; color:#9cbab3; display:inline-flex; align-items:center; gap:3px; }
+      .ut-tourney-step-bonus .ut-coin-img { width:12px; height:12px; margin:0; }
+      @media (max-width:600px) { .ut-play-mode-grid { grid-template-columns:1fr; } }
+      .ut-play-mode-tab:hover { color:#fff; }
+      .ut-play-mode-tab.active { background:#d9ff8d; color:#102021; box-shadow:0 4px 12px rgba(217,255,141,.28); }
+      .ut-tourney-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:16px; }
+      .ut-tourney-card { background:linear-gradient(155deg, #152b2d 0%, #0d1c1e 100%); border:1.5px solid #37605c; border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
+      .ut-tourney-card:hover { transform:translateY(-3px); border-color:#d9ff8d; box-shadow:0 14px 32px rgba(0,0,0,.45); }
+      .ut-tourney-card.is-completed { opacity:.78; border-color:#46d39a; }
+      .ut-tourney-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+      .ut-tourney-head h3 { margin:0; font-size:20px; color:#fff; }
+      .ut-tourney-badge { padding:4px 10px; border-radius:999px; font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
+      .ut-tourney-badge.active { background:rgba(217,255,141,.16); color:#d9ff8d; border:1px solid rgba(217,255,141,.45); }
+      .ut-tourney-badge.progress { background:rgba(255,180,84,.18); color:#ffb454; border:1px solid rgba(255,180,84,.45); }
+      .ut-tourney-badge.completed { background:rgba(70,211,154,.18); color:#46d39a; border:1px solid rgba(70,211,154,.45); }
+      .ut-tourney-rules { display:flex; flex-wrap:wrap; gap:6px; }
+      .ut-tourney-rule { padding:4px 9px; border-radius:7px; background:#0b1719; border:1px solid #284c4a; color:#c0d4d0; font-size:11px; font-weight:800; }
+      .ut-tourney-prizes { padding:10px 12px; border-radius:10px; background:#0b1719; border:1px dashed #315c59; font-size:12px; color:#c0d4d0; display:grid; gap:4px; }
+      .ut-tourney-prizes strong { color:#d9ff8d; }
+      .ut-tourney-track { display:grid; grid-template-columns:repeat(5, 1fr); align-items:center; gap:6px; margin:16px 0 20px; padding:16px 12px; background:#0c181a; border:1px solid #315c59; border-radius:14px; position:relative; }
+      .ut-tourney-step { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; z-index:2; }
+      .ut-tourney-step:not(:last-child)::after { content:''; position:absolute; top:20px; left:50%; width:100%; height:3px; background:#234240; z-index:-1; }
+      .ut-tourney-step.done:not(:last-child)::after { background:#46d39a; }
+      .ut-tourney-node { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:#132628; border:2px solid #37605c; color:#9cbab3; font-size:14px; font-weight:900; transition:all .2s ease; }
+      .ut-tourney-step.done .ut-tourney-node { background:#46d39a; border-color:#46d39a; color:#09170f; }
+      .ut-tourney-step.current .ut-tourney-node { background:#d9ff8d; border-color:#d9ff8d; color:#102021; box-shadow:0 0 18px rgba(217,255,141,.5); transform:scale(1.1); }
+      .ut-tourney-step.trophy .ut-tourney-node { font-size:20px; border-color:#f4c542; color:#f4c542; }
+      .ut-tourney-step.trophy.done .ut-tourney-node { background:#f4c542; color:#1c1400; box-shadow:0 0 22px rgba(244,197,66,.55); }
+      .ut-tourney-step-label { font-size:11px; font-weight:800; color:#e2f1ee; }
+      .ut-tourney-step-bonus { font-size:10px; font-weight:800; color:#9cbab3; }
+      .ut-tourney-step.current .ut-tourney-step-bonus, .ut-tourney-step.done .ut-tourney-step-bonus { color:#d9ff8d; }
+      .ut-tourney-banner { margin-top:12px; padding:12px 14px; border-radius:10px; background:linear-gradient(135deg, rgba(217,255,141,.14), #0c181a); border:1px solid #d9ff8d; color:#f4f7fb; font-size:13px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .ut-tourney-banner.lost { background:linear-gradient(135deg, rgba(255,116,104,.14), #0c181a); border-color:#ff8b7b; }
+      .ut-reward-pack-wrap { perspective:1000px; display:flex; justify-content:center; margin:20px 0; }
+      .ut-reward-flip { width:210px; height:315px; position:relative; transform-style:preserve-3d; transition:transform .8s cubic-bezier(.22,1,.36,1); cursor:pointer; }
+      .ut-reward-flip.is-flipped { transform:rotateY(180deg); cursor:default; }
+      .ut-reward-face { position:absolute; inset:0; backface-visibility:hidden; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+      .ut-reward-front { background:linear-gradient(145deg, #1b3b3d, #0c181a); border:2px solid #f4c542; box-shadow:0 16px 40px rgba(244,197,66,.28); color:#f4c542; text-align:center; padding:16px; }
+      .ut-reward-front span { font-size:48px; margin-bottom:10px; }
+      .ut-reward-front strong { font-size:14px; text-transform:uppercase; letter-spacing:.08em; }
+      .ut-reward-front small { margin-top:6px; color:#c0d4d0; font-size:11px; }
+      .ut-reward-back { transform:rotateY(180deg); background:#0a1215; border:2px solid #d9ff8d; box-shadow:0 16px 45px rgba(217,255,141,.35); overflow:hidden; }
+      .ut-reward-back img { width:100%; height:100%; object-fit:contain; }
+      @media (max-width:640px) { .ut-tourney-track { grid-template-columns:repeat(5, minmax(56px, 1fr)); overflow-x:auto; } }  
     `;
 
     if (!document.getElementById('sim-style-root')) {
@@ -2542,7 +2597,13 @@
       shotClockLimit: 24,       // Límite de inicio (24 o 14)
       pbpActionsCount: 0,       // Contador de acciones de la CPU en PBP
       pbpActionsLimit: 8,        // Máximo de acciones permitidas (8 inicial, 5 en rebote ofensivo)
-      pbpSpeed: 1                // Velocidad del Play-by-Play (1, 2 o 4)
+      pbpSpeed: 1,                // Velocidad del Play-by-Play (1, 2 o 4)
+      playMode: 'quick',           // 'quick' | 'tournament'
+      activeTournamentId: null,    // id del torneo abierto en pantalla
+      inTournamentMatch: false,    // true mientras se juega un partido de torneo
+      tournamentOpponentCache: {}, // fija el rival de la ronda actual para no poder hacer reroll
+      tournamentMatchOutcome: null, // resultado devuelto por Supabase tras acabar el partido
+      savedQuickSettings: null,
     };
 
     const clubState = {
@@ -2561,7 +2622,8 @@
       dailyMarketIds: [],
       dailyMarketDate: null,
       tradeHub: { listings: [], my_listings: [], incoming_offers: [], outgoing_offers: [] },
-      tradeLoading: false
+      tradeLoading: false,
+      tournaments: {},
     };
     
     function escapeHtml(value) {
@@ -2703,6 +2765,12 @@
       } catch (e) {
         console.warn('Error al verificar bonus diario:', e);
       }
+      
+      const { data: userTourneys } = await supabaseClient
+        .from('user_tournaments')
+        .select('*')
+        .eq('user_id', user.id);
+      clubState.tournaments = Object.fromEntries((userTourneys || []).map(row => [row.tournament_id, row]));
 
       await Promise.all([loadDailyMarket(), loadTradeHub()]);
       clubState.loading = false;
@@ -3833,6 +3901,24 @@
       } else if (clubState.profile) {
         clubState.profile.losses = Number(clubState.profile.losses || 0) + 1;
         saveLocalClub();
+      }
+      if (simulationState.inTournamentMatch && simulationState.activeTournamentId && supabaseClient && clubState.session) {
+        try {
+          await supabaseClient.rpc('complete_tournament_round', {
+            p_tournament_id: simulationState.activeTournamentId,
+            p_round: getTournamentProgress(simulationState.activeTournamentId).current_round || 1,
+            p_won: false,
+            p_bonus_coins: 0
+          });
+        } catch (e) {
+          console.warn('Abandono torneo:', e);
+        }
+        simulationState.inTournamentMatch = false;
+        if (simulationState.savedQuickSettings) {
+          simulationState.settings = { ...simulationState.savedQuickSettings };
+          simulationState.savedQuickSettings = null;
+        }
+        await loadClubData();
       }
 
       resetSimulationStateForNewMatch();
@@ -5661,6 +5747,10 @@
       if (simulationState.rewardApplied || !clubState.profile || !simulationState.winner) return;
       simulationState.rewardApplied = true;
 
+      // Capturamos el estado del torneo ANTES de cualquier await para evitar que se pierda al pulsar "Volver al torneo"
+      const wasTournamentMatch = Boolean(simulationState.inTournamentMatch);
+      const tournamentId = simulationState.activeTournamentId;
+
       const reward = calculateMatchReward();
       const won = reward.won;
       const totalReward = reward.total;
@@ -5677,11 +5767,14 @@
       if (supabaseClient && clubState.session) {
         const userId = clubState.session.user.id;
 
-        // Mantenemos el RPC con tope seguro y luego fijamos el saldo exacto en profiles
-        await supabaseClient.rpc('record_match_result', {
-          did_win: won,
-          reward_coins: Math.min(500, totalReward)
-        }).catch(() => {});
+        try {
+          await supabaseClient.rpc('record_match_result', {
+            did_win: won,
+            reward_coins: Math.min(500, totalReward)
+          });
+        } catch (e) {
+          console.warn('record_match_result:', e);
+        }
 
         await supabaseClient
           .from('profiles')
@@ -5692,15 +5785,44 @@
           })
           .eq('id', userId);
 
+        if (wasTournamentMatch && tournamentId) {
+          const tourney = getTournamentById(tournamentId);
+          const prog = getTournamentProgress(tournamentId);
+          const roundNum = prog.current_round || 1;
+          const roundObj = tourney?.rounds[roundNum - 1];
+          const bonusCoins = won ? (roundObj?.bonus || 0) : 0;
+
+          const { data: tRes, error: tErr } = await supabaseClient.rpc('complete_tournament_round', {
+            p_tournament_id: tournamentId,
+            p_round: roundNum,
+            p_won: won,
+            p_bonus_coins: bonusCoins
+          });
+
+          if (tErr) {
+            console.error('Error guardando ronda del torneo:', tErr.message);
+          } else if (tRes) {
+            clubState.tournaments[tournamentId] = {
+              tournament_id: tournamentId,
+              current_round: tRes.current_round,
+              status: tRes.status === 'completed' ? 'completed' : 'in_progress'
+            };
+            simulationState.tournamentMatchOutcome = {
+              won,
+              roundNum,
+              roundName: roundObj?.name || `Ronda ${roundNum}`,
+              bonusCoins: tRes.bonus_coins || 0,
+              rewardCardId: tRes.reward_card_id || null,
+              fallbackCoins: tRes.fallback_coins || 0,
+              isChampion: won && roundNum === 4 && tRes.status === 'completed'
+            };
+            delete simulationState.tournamentOpponentCache[`${tournamentId}_r${roundNum}`];
+          }
+        }
+
         await loadClubData();
-        if (clubState.profile && Number(clubState.profile.coins || 0) !== targetCoins) {
-          clubState.profile.coins = targetCoins;
-          clubState.profile.wins = targetWins;
-          clubState.profile.losses = targetLosses;
-          await supabaseClient
-            .from('profiles')
-            .update({ coins: targetCoins, wins: targetWins, losses: targetLosses })
-            .eq('id', userId);
+        if (simulationState.phase === 'finished' || simulationState.phase === 'lobby') {
+          renderSimulationScreen();
         }
       } else {
         saveLocalClub();
@@ -8075,6 +8197,385 @@
       });
     }
 
+    const ULTIMATE_TOURNAMENTS = [
+      {
+        id: 'iniciacion',
+        name: 'Torneo de Iniciación',
+        description: 'Supera 4 rondas eliminatorias para levantar el trofeo y llevarte un sobre de jugador.',
+        format: '2vs2',
+        winScore: 21,
+        shotMode: 'classic',
+        rounds: [
+          { round: 1, name: 'Octavos', bonus: 500,  rule: '2 Bronces' },
+          { round: 2, name: 'Cuartos', bonus: 1000, rule: '1 Bronce + 1 Plata/Oro' },
+          { round: 3, name: 'Semifinal', bonus: 1500, rule: '1 Plata + 1 Aleatoria' },
+          { round: 4, name: 'Final', bonus: 2500, rule: '1 Oro + 1 Plata' }
+        ],
+        packOdds: '50% Plata · 30% Oro · 20% Bronce (sin duplicados)'
+      }
+    ];
+
+    function getTournamentById(id) {
+      return ULTIMATE_TOURNAMENTS.find(t => t.id === id) || null;
+    }
+
+    function getTournamentProgress(tournamentId) {
+      return clubState.tournaments?.[tournamentId] || {
+        tournament_id: tournamentId,
+        current_round: 1,
+        status: 'in_progress'
+      };
+    }
+
+    function createSeededRng(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      let a = h >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function pickCardByTier(tier, excludedBaseNames, rng = Math.random) {
+      const regular = clubState.catalog
+        .filter(c => !c.isSpecial && !ULTIMATE_SPECIAL_CARDS.some(s => s.id === c.id))
+        .sort((a, b) => a.id.localeCompare(b.id));
+
+      const byTier = regular.filter(c => {
+        if (tier === 'bronze') return c.overall <= 64;
+        if (tier === 'silver') return c.overall >= 65 && c.overall <= 74;
+        if (tier === 'gold') return c.overall >= 75;
+        return true;
+      });
+
+      const basePool = byTier.length ? byTier : regular;
+      if (!basePool.length) return null;
+
+      // Elegimos sobre la lista completa ordenada para que cambiar tu pareja no mueva al rival
+      const startIdx = Math.floor(rng() * basePool.length);
+      for (let offset = 0; offset < basePool.length; offset++) {
+        const candidate = basePool[(startIdx + offset) % basePool.length];
+        if (!excludedBaseNames.has(norm(cleanPlayerName(candidate.name)))) {
+          return candidate;
+        }
+      }
+
+      const fallback = regular.filter(c => !excludedBaseNames.has(norm(cleanPlayerName(c.name))));
+      if (!fallback.length) return null;
+      return fallback[Math.floor(rng() * fallback.length)];
+    }
+
+    function generateTournamentOpponent(tournamentId, roundNumber, myTeamCardIds) {
+      const userKey = clubState.session?.user?.id || clubState.profile?.id || clubState.profile?.email || 'guest';
+      const baseSeed = `${userKey}::${tournamentId}::r${roundNumber}`;
+      const tierRng = createSeededRng(`${baseSeed}::tier`);
+      const slot1Rng = createSeededRng(`${baseSeed}::s1`);
+      const slot2Rng = createSeededRng(`${baseSeed}::s2`);
+
+      const excluded = new Set(
+        (myTeamCardIds || []).map(id => norm(cleanPlayerName(cardById(id)?.name || id)))
+      );
+
+      let tier1 = 'bronze';
+      let tier2 = 'bronze';
+
+      if (roundNumber === 1) {
+        // Octavos: 2 Bronces
+        tier1 = 'bronze';
+        tier2 = 'bronze';
+      } else if (roundNumber === 2) {
+        // Cuartos: 1 Bronce + 1 Plata (75%) u Oro (25%)
+        tier1 = 'bronze';
+        tier2 = tierRng() < 0.75 ? 'silver' : 'gold';
+      } else if (roundNumber === 3) {
+        // Semifinal: 1 Plata seguro + 1 (50% Plata, 30% Oro, 20% Bronce)
+        tier1 = 'silver';
+        const r = tierRng();
+        tier2 = r < 0.50 ? 'silver' : (r < 0.80 ? 'gold' : 'bronze');
+      } else {
+        // Final: 1 Oro seguro + 1 Plata
+        tier1 = 'gold';
+        tier2 = 'silver';
+      }
+
+      const pickedNames = [];
+      const addTier = (tier, rng) => {
+        const card = pickCardByTier(tier, excluded, rng);
+        if (card) {
+          excluded.add(norm(cleanPlayerName(card.name)));
+          pickedNames.push(card.name);
+        }
+      };
+
+      addTier(tier1, slot1Rng);
+      addTier(tier2, slot2Rng);
+
+      return pickedNames;
+    }
+
+    function startTournamentMatch(tournament) {
+      const prog = getTournamentProgress(tournament.id);
+      if (prog.status === 'completed') return;
+
+      // Guardamos ajustes de partido rápido para restaurarlos al salir
+      simulationState.savedQuickSettings = { ...simulationState.settings };
+      simulationState.settings = {
+        format: tournament.format,
+        winScore: tournament.winScore,
+        shotMode: tournament.shotMode
+      };
+      simulationState.inTournamentMatch = true;
+      simulationState.activeTournamentId = tournament.id;
+      simulationState.tournamentMatchOutcome = null;
+
+      const opp = generateTournamentOpponent(tournament.id, prog.current_round, simulationState.selectedTeamA);
+      simulationState.previewTeamB = [...opp];
+      startSimulationRoster();
+    }
+
+    function openTournamentChampionPack(cardId, fallbackCoins = 0) {
+      const card = cardId ? cardById(cardId) : null;
+      const modal = document.createElement('div');
+      modal.className = 'ut-modal-backdrop';
+      modal.innerHTML = `
+        <div class="ut-swap-window" style="text-align:center; max-width:440px;">
+          <button class="ut-close" type="button" aria-label="Cerrar">×</button>
+          <div class="ut-brand" style="font-size:14px;">Campeón del Torneo</div>
+          <h3 style="margin-top:6px;">${card ? '¡Sobre de Recompensa!' : '¡Colección Completa!'}</h3>
+          <p>${card ? 'Pulsa sobre el sobre para descubrir tu nuevo jugador y añadirlo a tu club.' : `Ya tienes todas las cartas normales del juego. Has recibido +${fallbackCoins.toLocaleString('es-ES')} monedas extra.`}</p>
+          ${card ? `
+            <div class="ut-reward-pack-wrap">
+              <div class="ut-reward-flip" id="ut-reward-flip">
+                <div class="ut-reward-face ut-reward-front">
+                  <span>🏆</span>
+                  <strong>Sobre de Campeón</strong>
+                  <small>Toca para abrir</small>
+                </div>
+                <div class="ut-reward-face ut-reward-back">
+                  <img src="${cardImage(card)}" alt="${escapeHtml(card.name)}">
+                </div>
+              </div>
+            </div>
+            <div id="ut-reward-reveal-name" style="min-height:22px; font-weight:900; color:#d9ff8d; font-size:16px;"></div>
+          ` : ''}
+          <button type="button" class="ut-primary sim-action-button" id="ut-reward-close-btn" style="margin-top:14px;">Aceptar</button>
+        </div>
+      `;
+
+      modal.querySelector('#ut-reward-flip')?.addEventListener('click', event => {
+        const flipper = event.currentTarget;
+        if (flipper.classList.contains('is-flipped')) return;
+        flipper.classList.add('is-flipped');
+        const nameEl = modal.querySelector('#ut-reward-reveal-name');
+        if (nameEl && card) {
+          nameEl.textContent = `¡${cleanPlayerName(card.name)} (${card.overall} OVR) añadido a tu club!`;
+        }
+      });
+
+      const close = () => modal.remove();
+      modal.addEventListener('click', event => {
+        if (event.target === modal || event.target.closest('.ut-close') || event.target.closest('#ut-reward-close-btn')) close();
+      });
+      document.body.appendChild(modal);
+    }
+
+    function renderTournamentSection(root, owned) {
+      const modeTabsHtml = `
+        <div class="ut-play-mode-grid" role="tablist">
+          <button type="button" class="ut-play-mode-card" data-play-mode="quick">
+            <strong>Partido rápido</strong>
+            <span>Elige formato, puntuación y rival al instante.</span>
+          </button>
+          <button type="button" class="ut-play-mode-card active" data-play-mode="tournament">
+            <strong>Torneos</strong>
+            <span>Eliminatorias por rondas con recompensas.</span>
+          </button>
+        </div>
+      `;
+
+      const activeTourney = getTournamentById(simulationState.activeTournamentId);
+
+      // VISTA 1: LISTA DE TORNEOS ACTIVOS
+      if (!activeTourney) {
+        const cardsHtml = ULTIMATE_TOURNAMENTS.map(t => {
+          const prog = getTournamentProgress(t.id);
+          const isDone = prog.status === 'completed';
+          const isStarted = !isDone && prog.current_round > 1;
+          const badgeCls = isDone ? 'completed' : (isStarted ? 'progress' : 'active');
+          const badgeText = isDone ? 'Completado' : (isStarted ? `Ronda ${prog.current_round}/4` : 'Disponible');
+
+          return `
+            <article class="ut-tourney-card ${isDone ? 'is-completed' : ''}">
+              <div class="ut-tourney-head">
+                <h3>${escapeHtml(t.name)}</h3>
+                <span class="ut-tourney-badge ${badgeCls}">${badgeText}</span>
+              </div>
+              <p style="margin:0; color:#9cbab3; font-size:13px;">${escapeHtml(t.description)}</p>
+              <div class="ut-tourney-rules">
+                <span class="ut-tourney-rule">${t.format}</span>
+                <span class="ut-tourney-rule">A ${t.winScore} puntos</span>
+                <span class="ut-tourney-rule">Tiro clásico</span>
+              </div>
+              <button type="button" class="${isDone ? 'sim-action-button' : 'ut-primary sim-action-button'}" data-open-tourney="${t.id}">
+                ${isDone ? 'Ver torneo completado' : (isStarted ? 'Continuar torneo' : 'Entrar al torneo')}
+              </button>
+            </article>
+          `;
+        }).join('');
+
+        root.innerHTML = `
+          <div class="ut-shell">
+            ${renderUltimateHeader()}${renderUltimateNav()}
+            ${modeTabsHtml}
+            <div class="ut-title-row">
+              <div>
+                <h2>Torneos activos</h2>
+                <p>Compite en eliminatorias para conseguir recompensas exclusivas.</p>
+              </div>
+            </div>
+            <div class="ut-tourney-list">${cardsHtml}</div>
+            <button type="button" class="ut-perf-fab" id="ut-open-perf">📊 Rendimiento</button>
+          </div>
+        `;
+
+        bindUltimateCommon(root);
+        root.querySelectorAll('[data-play-mode]').forEach(btn => btn.addEventListener('click', () => {
+          simulationState.playMode = btn.dataset.playMode;
+          renderSimulationScreen();
+        }));
+        root.querySelectorAll('[data-open-tourney]').forEach(btn => btn.addEventListener('click', () => {
+          simulationState.activeTournamentId = btn.dataset.openTourney;
+          renderSimulationScreen();
+        }));
+        root.querySelector('#ut-open-perf')?.addEventListener('click', () => {
+          simulationState.clubView = 'performance';
+          renderSimulationScreen();
+        });
+        return;
+      }
+
+      // VISTA 2: PROGRESIÓN Y PARTIDO DEL TORNEO SELECCIONADO
+      const prog = getTournamentProgress(activeTourney.id);
+      const isCompleted = prog.status === 'completed';
+      const currentRound = prog.current_round || 1;
+      const roundObj = activeTourney.rounds[currentRound - 1] || activeTourney.rounds[0];
+
+      // Preparar pareja 2vs2 del usuario
+      const playersPerTeam = 2;
+      if (simulationState.selectionFormat !== activeTourney.format || simulationState.selectedTeamA.length !== playersPerTeam) {
+        const saved = (clubState.savedLineups[activeTourney.format] || []).filter(id => owned.some(c => c.id === id));
+        const picked = [...saved];
+        for (const card of owned) {
+          if (picked.length >= playersPerTeam) break;
+          if (!picked.includes(card.id)) picked.push(card.id);
+        }
+        simulationState.selectedTeamA = picked.slice(0, playersPerTeam);
+        simulationState.selectionFormat = activeTourney.format;
+      }
+
+      const enoughCards = owned.length >= playersPerTeam && simulationState.selectedTeamA.length === playersPerTeam;
+      const oppNames = generateTournamentOpponent(activeTourney.id, currentRound, simulationState.selectedTeamA);
+
+      const coinIcon = `<img src="images/moneda.png" alt="🪙" class="ut-coin-img">`;
+      const stepsHtml = activeTourney.rounds.map(r => {
+        const isDone = isCompleted || r.round < currentRound;
+        const isCurrent = !isCompleted && r.round === currentRound;
+        const cls = isDone ? 'done' : (isCurrent ? 'current' : '');
+        return `
+          <div class="ut-tourney-step ${cls}">
+            <div class="ut-tourney-node">${isDone ? '✓' : r.round}</div>
+            <div class="ut-tourney-step-label">${r.name}</div>
+            <div class="ut-tourney-step-bonus">+${r.bonus.toLocaleString('es-ES')} ${coinIcon}</div>
+          </div>
+        `;
+      }).join('') + `
+        <div class="ut-tourney-step trophy ${isCompleted ? 'done' : ''}">
+          <div class="ut-tourney-node">🏆</div>
+          <div class="ut-tourney-step-label">Campeón</div>
+          <div class="ut-tourney-step-bonus">+ Carta</div>
+        </div>
+      `;
+
+      const previewTeamA = simulationState.selectedTeamA.map((cardId, slotIndex) => {
+        const card = cardById(cardId);
+        return card ? `<article class="ut-play-card selected" data-ut-swap-slot="${slotIndex}"><img src="${cardImage(card)}" alt="${escapeHtml(cleanPlayerName(card.name))}"><div class="ut-play-meta">Cambiar · ${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>` : '';
+      }).join('');
+
+      const previewTeamB = oppNames.map(name => {
+        const card = cardById(norm(name)) || { id: norm(name), name };
+        return `<article class="ut-play-card" data-ut-card="${card.id || norm(card.name)}" title="Ver atributos"><img src="${cardImage(card)}" alt="CPU ${escapeHtml(card.name)}"><div class="ut-play-meta">${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>`;
+      }).join('');
+
+      root.innerHTML = `
+        <div class="ut-shell">
+          ${renderUltimateHeader()}${renderUltimateNav()}
+          ${modeTabsHtml}
+          <div class="ut-title-row" style="flex-wrap:wrap; align-items:center;">
+            <div>
+              <h2>${escapeHtml(activeTourney.name)}</h2>
+              <p>${activeTourney.format} · A ${activeTourney.winScore} puntos · Tiro clásico</p>
+            </div>
+            <button type="button" class="sim-action-button" id="ut-tourney-back">Volver a torneos</button>
+          </div>
+
+          <div class="ut-tourney-track">${stepsHtml}</div>
+
+          ${isCompleted ? `
+            <div class="ut-empty" style="border-color:#46d39a; color:#e2f1ee;">
+              <div style="font-size:36px; margin-bottom:8px;">🏆</div>
+              <strong style="font-size:18px; color:#46d39a;">¡Torneo completado!</strong>
+              <p style="margin:6px 0 0; color:#9cbab3;">Ya has ganado el ${escapeHtml(activeTourney.name)} y reclamado todas sus recompensas.</p>
+            </div>
+          ` : `
+            <div class="ut-tourney-prizes" style="margin-bottom:16px;">
+              <div><strong>Ronda actual:</strong> ${roundObj.name} (${roundObj.rule})</div>
+              <div><strong>Bonificación al ganar esta ronda:</strong> +${roundObj.bonus.toLocaleString('es-ES')} monedas extra${currentRound === 4 ? ' + Sobre de Carta Normal' : ''}</div>
+            </div>
+            <div class="ut-match-preview">
+              <div>
+                <div class="ut-side-label">TU PAREJA · ${simulationState.selectedTeamA.length}/2</div>
+                <div class="ut-match-team">${previewTeamA}</div>
+              </div>
+              <span class="ut-vs">VS</span>
+              <div>
+                <div class="ut-side-label">RIVAL (${roundObj.name.toUpperCase()})</div>
+                <div class="ut-match-team">${previewTeamB}</div>
+              </div>
+            </div>
+            <div class="ut-actions sim-actions">
+              <button type="button" class="ut-primary sim-action-button" id="ut-tourney-play" ${enoughCards ? '' : 'disabled'}>Jugar ${roundObj.name}</button>
+            </div>
+          `}
+        </div>
+      `;
+
+      bindUltimateCommon(root);
+      root.querySelectorAll('[data-play-mode]').forEach(btn => btn.addEventListener('click', () => {
+        simulationState.playMode = btn.dataset.playMode;
+        simulationState.activeTournamentId = null;
+        renderSimulationScreen();
+      }));
+      root.querySelector('#ut-tourney-back')?.addEventListener('click', () => {
+        simulationState.activeTournamentId = null;
+        renderSimulationScreen();
+      });
+      root.querySelectorAll('[data-ut-swap-slot]').forEach(card => card.addEventListener('click', () => {
+        // Temporalmente fijamos el formato del torneo para el modal de swap
+        const prevFmt = simulationState.settings.format;
+        simulationState.settings.format = activeTourney.format;
+        openLineupSwap(Number(card.dataset.utSwapSlot));
+        simulationState.settings.format = prevFmt;
+      }));
+      root.querySelector('#ut-tourney-play')?.addEventListener('click', () => startTournamentMatch(activeTourney));
+    }
+
     function refreshOpponentPreview() {
       const format = SIMULATION_FORMAT_OPTIONS.find(option => option.value === simulationState.settings.format);
       const playersPerTeam = format?.playersPerTeam || 3;
@@ -8095,6 +8596,10 @@
       const format = SIMULATION_FORMAT_OPTIONS.find(option => option.value === fmtKey);
       const playersPerTeam = format?.playersPerTeam || 3;
       const owned = clubState.catalog.filter(card => clubState.ownedIds.has(card.id));
+      if (simulationState.playMode === 'tournament') {
+        renderTournamentSection(root, owned);
+        return;
+      }
       const formatChanged = simulationState.selectionFormat !== fmtKey;
 
       let selectedIds = simulationState.selectedTeamA.filter(cardId => owned.some(card => card.id === cardId));
@@ -8120,11 +8625,13 @@
       const hasConflict = simulationState.previewTeamB.some(
         name => myBaseNames.has(norm(cleanPlayerName(name)))
       );
-      if (!simulationState.previewTeamB.length || hasConflict) refreshOpponentPreview();
-      const previewTeamB = simulationState.previewTeamB.map(name => cardById(norm(name)) || { name }).map(card => `<article class="ut-play-card"><img src="${cardImage(card)}" alt="CPU ${escapeHtml(card.name)}"><div class="ut-play-meta">${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>`).join('');
-      const previewTeamA = simulationState.selectedTeamA.map((cardId, slotIndex) => { const card = cardById(cardId); return card ? `<article class="ut-play-card selected" data-ut-swap-slot="${slotIndex}"><img src="${cardImage(card)}" alt="${escapeHtml(cleanPlayerName(card.name))}"><div class="ut-play-meta">Cambiar por · ${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>` : ''; }).join('');
-      root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}<div class="ut-title-row"><div><h2>Jugar</h2><p>Selecciona ${playersPerTeam} titulares. Pulsa una carta para cambiarla por otra de tu club.</p></div></div><div class="sim-config"><label for="sim-format-select">Formato<select id="sim-format-select">${SIMULATION_FORMAT_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.format === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-win-select">Victoria<select id="sim-win-select">${SIMULATION_WIN_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.winScore === option.score ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-shotmode-select">Mecánica de tiro<select id="sim-shotmode-select">${SIMULATION_SHOT_MODE_OPTIONS.map(option => `<option value="${option.value}" ${(simulationState.settings.shotMode || 'classic') === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></div><div class="ut-match-preview"><div><div class="ut-side-label">TU EQUIPO · ${simulationState.selectedTeamA.length}/${playersPerTeam}</div><div class="ut-match-team">${previewTeamA || '<div class="ut-empty">Sin cartas</div>'}</div></div><span class="ut-vs">VS</span><div><div class="ut-side-label">RIVAL <button type="button" class="ut-dice" id="ut-reroll" aria-label="Cambiar rival" title="Cambiar rival">⚄</button></div><div class="ut-match-team">${previewTeamB}</div></div></div><div class="ut-actions sim-actions"><button type="button" class="ut-primary sim-action-button" id="sim-start-btn" ${enoughCards ? '' : 'disabled'}>Iniciar partido</button><button type="button" class="sim-action-button" data-ut-view="market">Ir al mercado</button></div>${enoughCards ? '' : `<div class="ut-error">Selecciona suficientes cartas para el formato ${format?.label || ''}, o consigue más en el Mercado.</div>`}<button type="button" class="ut-perf-fab" id="ut-open-perf">📊 Rendimiento</button></div>`;
-      bindUltimateCommon(root);
+      if (simulationState.previewTeamB.length !== playersPerTeam || hasConflict) refreshOpponentPreview();      const previewTeamB = simulationState.previewTeamB.map(name => cardById(norm(name)) || { id: norm(name), name }).map(card => `<article class="ut-play-card" data-ut-card="${card.id || norm(card.name)}" title="Ver atributos"><img src="${cardImage(card)}" alt="CPU ${escapeHtml(card.name)}"><div class="ut-play-meta">${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>`).join('');
+      const previewTeamA = simulationState.selectedTeamA.map((cardId, slotIndex) => { const card = cardById(cardId); return card ? `<article class="ut-play-card selected" data-ut-swap-slot="${slotIndex}"><img src="${cardImage(card)}" alt="${escapeHtml(cleanPlayerName(card.name))}"><div class="ut-play-meta">Cambiar · ${escapeHtml(cleanPlayerName(card.name))} · ${escapeHtml(obtenerPerfil(card.name).posicion)}</div></article>` : ''; }).join('');
+      root.innerHTML = `<div class="ut-shell">${renderUltimateHeader()}${renderUltimateNav()}<div class="ut-play-mode-grid" role="tablist"><button type="button" class="ut-play-mode-card active" data-play-mode="quick"><strong>Partido rápido</strong><span>Elige formato, puntuación y rival al instante.</span></button><button type="button" class="ut-play-mode-card" data-play-mode="tournament"><strong>Torneos</strong><span>Eliminatorias por rondas con recompensas.</span></button></div><div class="ut-title-row"><div><h2>Partido rápido</h2><p>Selecciona ${playersPerTeam} titulares. Pulsa una carta para cambiarla por otra de tu club.</p></div></div><div class="sim-config"><label for="sim-format-select">Formato<select id="sim-format-select">${SIMULATION_FORMAT_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.format === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-win-select">Victoria<select id="sim-win-select">${SIMULATION_WIN_OPTIONS.map(option => `<option value="${option.value}" ${simulationState.settings.winScore === option.score ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label><label for="sim-shotmode-select">Mecánica de tiro<select id="sim-shotmode-select">${SIMULATION_SHOT_MODE_OPTIONS.map(option => `<option value="${option.value}" ${(simulationState.settings.shotMode || 'classic') === option.value ? 'selected' : ''}>${option.label}</option>`).join('')}</select></label></div><div class="ut-match-preview"><div><div class="ut-side-label">TU EQUIPO · ${simulationState.selectedTeamA.length}/${playersPerTeam}</div><div class="ut-match-team">${previewTeamA || '<div class="ut-empty">Sin cartas</div>'}</div></div><span class="ut-vs">VS</span><div><div class="ut-side-label">RIVAL <button type="button" class="ut-dice" id="ut-reroll" aria-label="Cambiar rival" title="Cambiar rival">⚄</button></div><div class="ut-match-team">${previewTeamB}</div></div></div><div class="ut-actions sim-actions"><button type="button" class="ut-primary sim-action-button" id="sim-start-btn" ${enoughCards ? '' : 'disabled'}>Iniciar partido</button><button type="button" class="sim-action-button" data-ut-view="market">Ir al mercado</button></div>${enoughCards ? '' : `<div class="ut-error">Selecciona suficientes cartas para el formato ${format?.label || ''}, o consigue más en el Mercado.</div>`}<button type="button" class="ut-perf-fab" id="ut-open-perf">📊 Rendimiento</button></div>`;      bindUltimateCommon(root);
+      root.querySelectorAll('[data-play-mode]').forEach(btn => btn.addEventListener('click', () => {
+        simulationState.playMode = btn.dataset.playMode;
+        renderSimulationScreen();
+      }));
       root.querySelectorAll('[data-ut-swap-slot]').forEach(card => card.addEventListener('click', () => openLineupSwap(Number(card.dataset.utSwapSlot))));
       root.querySelector('#sim-start-btn')?.addEventListener('click', startSimulationRoster);
       root.querySelector('#ut-open-perf')?.addEventListener('click', () => {
@@ -8467,6 +8974,20 @@
                     <span class="val mult">+${rewardData.total.toLocaleString('es-ES')} ${coinIcon}</span>
                   </div>
                 </div>
+                ${simulationState.inTournamentMatch && simulationState.tournamentMatchOutcome ? `
+                  <div class="ut-tourney-banner ${simulationState.tournamentMatchOutcome.won ? '' : 'lost'}">
+                    <div>
+                      ${simulationState.tournamentMatchOutcome.isChampion
+                        ? `<strong>🏆 ¡CAMPEÓN DEL TORNEO!</strong> +${simulationState.tournamentMatchOutcome.bonusCoins.toLocaleString('es-ES')} monedas extra + Sobre de jugador.`
+                        : simulationState.tournamentMatchOutcome.won
+                          ? `<strong>✅ ¡Pasas de ${simulationState.tournamentMatchOutcome.roundName}!</strong> Bonificación de ronda: <strong style="color:#d9ff8d">+${simulationState.tournamentMatchOutcome.bonusCoins.toLocaleString('es-ES')}</strong> monedas.`
+                          : `<strong>❌ Eliminado en ${simulationState.tournamentMatchOutcome.roundName}.</strong> Puedes volver a intentarlo desde Octavos.`}
+                    </div>
+                    ${simulationState.tournamentMatchOutcome.isChampion
+                      ? `<button type="button" class="ut-primary sim-action-button" id="ut-open-champ-pack">Abrir sobre de Campeón</button>`
+                      : ''}
+                  </div>
+                ` : ''}
                 <div class="sim-mvp">MVP: ${mvp ? `${cleanPlayerName(mvp.player)} (${mvp.rating} VAL)` : 'Sin datos'}</div>
               </div>
               <div class="sim-finish-grid">
@@ -8527,8 +9048,8 @@
                 </div>
               </div>
               <div class="sim-actions">
-                <button type="button" class="sim-action-button primary" id="sim-replay">Volver a jugar</button>
-                <button type="button" class="sim-action-button" id="sim-finish-lobby">Volver al lobby</button>
+                ${simulationState.inTournamentMatch ? '' : '<button type="button" class="sim-action-button primary" id="sim-replay">Volver a jugar</button>'}
+                <button type="button" class="sim-action-button ${simulationState.inTournamentMatch ? 'primary' : ''}" id="sim-finish-lobby">${simulationState.inTournamentMatch ? 'Volver al torneo' : 'Volver al lobby'}</button>
               </div>
             </div>
           </div>
@@ -8537,9 +9058,24 @@
           clubState.loading = false;
           startSimulationRoster();
         });
+        document.getElementById('ut-open-champ-pack')?.addEventListener('click', () => {
+          const out = simulationState.tournamentMatchOutcome;
+          if (out) openTournamentChampionPack(out.rewardCardId, out.fallbackCoins);
+        });
+
         document.getElementById('sim-finish-lobby')?.addEventListener('click', () => {
           clubState.loading = false;
           clubState.initialized = true;
+
+          if (simulationState.inTournamentMatch) {
+            simulationState.inTournamentMatch = false;
+            simulationState.playMode = 'tournament';
+            if (simulationState.savedQuickSettings) {
+              simulationState.settings = { ...simulationState.savedQuickSettings };
+              simulationState.savedQuickSettings = null;
+            }
+          }
+
           resetSimulationStateForNewMatch();
           simulationState.phase = 'lobby';
           simulationState.clubView = 'play';
